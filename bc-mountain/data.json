@@ -11,7 +11,13 @@
    "real_ski_min": 300,
    "snow": "Stake Dec 29 eve: mid ~17cm, base ~1cm",
    "deal": "Advance online save 27%+",
-   "url": "https://www.cypressmountain.com/mountain-report"
+   "url": "https://www.cypressmountain.com/mountain-report",
+   "new_snow_cm": 17,
+   "base_cm": 1,
+   "weather": "雪尺 Dec29 8:05PM",
+   "lifts": "查官网",
+   "road": "查 DriveBC",
+   "price": "提前网上买省27%+"
   },
   {
    "name": "Grouse",
@@ -22,7 +28,13 @@
    "real_ski_min": 300,
    "snow": "Check official report",
    "deal": "Night pass / Discovery bundle $219",
-   "url": "https://www.grousemountain.com/web-cams"
+   "url": "https://www.grousemountain.com/web-cams",
+   "new_snow_cm": null,
+   "base_cm": null,
+   "weather": "天气查官网",
+   "lifts": "查官网",
+   "road": "查 DriveBC",
+   "price": "Night pass / Discovery bundle $219"
   },
   {
    "name": "Mt Seymour",
@@ -33,7 +45,13 @@
    "real_ski_min": 300,
    "snow": "Stoke-O-Meter stake cam",
    "deal": "3Ski save 44%, Mon night lesson from $49",
-   "url": "https://mtseymour.ca/the-mountain/todays-conditions-hours"
+   "url": "https://mtseymour.ca/the-mountain/todays-conditions-hours",
+   "new_snow_cm": 1,
+   "base_cm": 126,
+   "weather": "🌨️ 冰粒 1°C",
+   "lifts": "5条缆车时段见官网",
+   "road": "查 DriveBC",
+   "price": "Mon night lesson from $49"
   },
   {
    "name": "Whistler",
@@ -44,7 +62,13 @@
    "real_ski_min": 360,
    "snow": "Snow stake 1,650m",
    "deal": "Advance / lodging bundles, check blackouts",
-   "url": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx"
+   "url": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx",
+   "new_snow_cm": null,
+   "base_cm": null,
+   "weather": "天气查官网",
+   "lifts": "查官网",
+   "road": "查 DriveBC",
+   "price": "Advance / lodging bundles, check blackouts"
   },
   {
    "name": "Big White",
@@ -55,7 +79,13 @@
    "real_ski_min": 420,
    "snow": "Pow Cam, cleared 3:30 PM",
    "deal": "Advance up to 20%, Plaza beginner $29",
-   "url": "https://www.bigwhite.com/mountain-conditions/webcams"
+   "url": "https://www.bigwhite.com/mountain-conditions/webcams",
+   "new_snow_cm": null,
+   "base_cm": null,
+   "weather": "天气查官网",
+   "lifts": "查官网",
+   "road": "查 DriveBC",
+   "price": "Advance up to 20%, Plaza beginner $29"
   }
  ],
  "stake_trend": "Cypress mid ~17cm / base ~1cm (Dec 29, 8:05 PM visual). Trend builds with 2h reads.",
