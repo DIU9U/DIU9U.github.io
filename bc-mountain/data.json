@@ -311,7 +311,7 @@
     }
   },
   "stake_reads": {
-    "checked_at": "2026-12-30T06:48:00-07:00",
+    "checked_at": "2026-12-30T12:52:00-07:00",
     "reader": "Yusei",
     "note_en": "Visual stake-cam reads only, no frame kept. Reference data; official snow report wins on conflict.",
     "note_zh": "只看雪尺镜头，不存图。参考数据；和官网雪报冲突时以官网为准。",
@@ -319,58 +319,65 @@
       {
         "mountain": "Cypress",
         "cam": "Snow Stake Mid-Mountain",
-        "cm": 27,
-        "range_cm": "24-30",
+        "cm": 1,
+        "range_cm": "0-3",
         "clear_time": "Not stated",
         "source": "https://www.cypressmountain.com/mountain-report#downhill-webcams",
-        "confidence": "Medium"
+        "confidence": "Medium",
+        "checked_at": "2026-12-30T12:49:00-07:00",
+        "note_en": "Plate nearly bare, looks recently cleared/scoured"
       },
       {
         "mountain": "Cypress",
         "cam": "Snow Stake Base",
-        "cm": 3,
-        "range_cm": "1-5",
+        "cm": 2,
+        "range_cm": "1-4",
         "clear_time": "Not stated",
         "source": "https://www.cypressmountain.com/mountain-report#downhill-webcams",
         "confidence": "Medium",
-        "cam_overlay": "2026-12-30 06:48:32"
+        "checked_at": "2026-12-30T12:49:00-07:00",
+        "cam_overlay": "2026-12-30 12:49:11"
       },
       {
         "mountain": "Mt Seymour",
         "cam": "Stoke-O-Meter",
-        "cm": 6,
-        "range_cm": "4-9",
+        "cm": 7,
+        "range_cm": "5-9",
         "clear_time": "9:00pm daily",
         "source": "https://mtseymour.ca/the-mountain/todays-conditions-hours",
-        "confidence": "Medium"
+        "confidence": "Medium",
+        "checked_at": "2026-12-30T12:50:00-07:00"
       },
       {
         "mountain": "Whistler Blackcomb",
         "cam": "Whistler Snow Stake",
-        "cm": 13,
-        "range_cm": "10-15",
+        "cm": 16,
+        "range_cm": "14-18",
         "clear_time": "Not stated",
         "source": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx",
-        "confidence": "Medium"
+        "confidence": "Medium",
+        "checked_at": "2026-12-30T12:50:00-07:00"
       },
       {
         "mountain": "Big White",
         "cam": "Pow Cam",
-        "cm": 4,
-        "range_cm": "2-5",
+        "cm": 7,
+        "range_cm": "6-9",
         "clear_time": "3:30pm daily",
         "source": "https://www.bigwhite.com/mountain-conditions/webcams",
-        "confidence": "Medium",
-        "cam_overlay": "Wed Dec 30 2026 06:42:40"
+        "confidence": "High",
+        "checked_at": "2026-12-30T12:52:00-07:00",
+        "cam_overlay": "Wed Dec 30 2026 12:47:50"
       },
       {
         "mountain": "Mount Washington",
         "cam": "Marmot Metre",
         "cm": 3,
-        "range_cm": "1-5",
+        "range_cm": "2-5",
         "clear_time": "~4:00pm daily",
         "source": "https://www.mountwashington.ca/the-mountain/snow-report/",
-        "confidence": "Medium"
+        "confidence": "Medium",
+        "checked_at": "2026-12-30T12:52:00-07:00"
       }
     ]
   }
