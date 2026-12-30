@@ -22,13 +22,24 @@ a{color:#0369a1;font-weight:800}.official{display:inline-block;margin-top:10px;b
 .newsletter{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:4px solid #f97316}.newsletter h2{font-size:clamp(28px,6vw,40px)}.newsletter p{font-size:20px;font-weight:800;line-height:1.5}.newsletter button{background:#f97316;color:#fff;font-size:20px;padding:16px 24px;width:100%}.ride{background:linear-gradient(135deg,#f0fdf4,#dcfce7)}.partner{background:linear-gradient(135deg,#fdf4ff,#fae8ff)}.feedback{background:linear-gradient(135deg,#fff1f2,#ffe4e6);border:3px solid #fb7185}
 input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:14px;border:2px solid #cbd5e1;font-size:16px}footer{padding:26px 18px;background:#04101f;font-size:14px;line-height:1.7}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.cta a{background:#16a34a;color:#fff;padding:13px 18px;border-radius:99px;text-decoration:none}.cta a:nth-child(2){background:#f5b301;color:#111}
-.camgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:14px 0}.cam{background:#07182e;color:#fff;border-radius:16px;padding:12px}.cam h3{margin:0 0 8px;font-size:20px}.cam .frame{position:relative;padding-top:56.25%}.cam iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}.cam a{color:#7dd3fc}</style></head><body>
+.camgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:14px 0}.cam{background:#07182e;color:#fff;border-radius:16px;padding:12px}.cam h3{margin:0 0 8px;font-size:20px}.cam .frame{position:relative;padding-top:56.25%}.cam iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}.cam a{color:#7dd3fc}
+.checked-big{font-size:20px;font-weight:950;background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:10px 14px;margin:12px 0}
+.stale-card{filter:grayscale(1);opacity:.55}
+.stale-badge{display:inline-block;background:#6b7280!important;color:#fff!important;padding:6px 14px;border-radius:99px;font-weight:950}
+.decision{list-style:none;padding:0;margin:14px 0;font-size:21px;font-weight:900;line-height:1.6}
+.decision li{margin:4px 0}.source-line{font-size:14px;color:#475569;margin-top:10px}
+.feedback-strip{background:linear-gradient(135deg,#fff1f2,#ffe4e6);border:4px solid #e11d48;text-align:center}
+.feedback-strip h2{font-size:clamp(26px,6vw,38px);margin:8px 0}
+.feedback-strip a{display:inline-block;background:#e11d48;color:#fff;padding:14px 22px;border-radius:99px;text-decoration:none;font-size:20px}
+.pick-feedback{display:inline-block;margin-top:10px;font-size:19px;font-weight:950;color:#be123c}
+</style></head><body>
 <header><div class="logo">🏔️ 粉雪BC</div><span class="free">免费 FREE</span><button onclick="toggle()">English</button></header>
 <section class="hero"><div class="kicker">我做了一个免费网站 · FREE FOR EVERYONE</div>
 <h1 data-en="Where to ski today?" data-zh="今天去哪滑？">今天去哪滑？</h1>
 <p class="sub" data-en="Which mountain, when to leave, how to save — in 5 seconds." data-zh="去哪座山、几点出发、怎么省钱 — 5秒看懂。">去哪座山、几点出发、怎么省钱 — 5秒看懂。</p>
-<div class="pick"><span class="go verdict-huge" id="pick-verdict">谨慎</span><p class="big" id="pick">最佳选择加载中…</p><div class="snow-huge" id="pick-snow">--<small> cm 新雪</small></div><div class="base-big" id="pick-base">雪底 -- cm</div><div class="weather-big" id="pick-weather">天气 --</div><p class="priority" id="pick-priority"></p><p class="small-info" id="checked"></p><div class="cta"><a href="#mountains">看山况 ↓</a><a href="#deals">省钱 Deals</a><a href="#newsletter">免费订阅</a></div></div></section>
+<div class="pick" id="pick-card"><span class="go verdict-huge" id="pick-verdict">谨慎</span> <span class="stale-badge verdict-huge" id="pick-stale" hidden>旧数据</span><p class="checked-big" id="checked">检查时间 —</p><p class="big" id="pick">最佳选择加载中…</p><div class="snow-huge" id="pick-snow">—<small> cm 新雪</small></div><div class="base-big" id="pick-base">雪底 — cm</div><div class="weather-big" id="pick-weather">天气 —</div><ul class="decision" id="pick-decision"></ul><p class="small-info" id="pick-source"></p><a class="pick-feedback" href="#feedback" data-en="1 question: what is missing? Tell us ↓" data-zh="1个问题：还缺什么？告诉我们 ↓">1个问题：还缺什么？告诉我们 ↓</a><div class="cta"><a href="#mountains">看山况 ↓</a><a href="#deals">省钱 Deals</a><a href="#newsletter">免费订阅</a></div></div></section>
 <main>
+<section class="card feedback-strip"><h2 data-en="1 question: what is missing?" data-zh="1个问题：还缺什么？">1个问题：还缺什么？</h2><p data-en="Tell us 1 thing. We fix the top ask every week." data-zh="告诉我们1件事。我们每周修最多人问的1件。">告诉我们1件事。我们每周修最多人问的1件。</p><a href="#feedback" data-en="Answer ↓" data-zh="回答 ↓">回答 ↓</a></section>
 <section class="card newsletter" id="newsletter"><h2>📬 免费每日山况邮件</h2><p>每天早上：新雪厘米数、车祸路况、查雪胎、新雪消息。免费，随时退订。</p><form onsubmit="newsletter(event)"><input id="nl-email" type="email" placeholder="你的邮箱" required><select id="nl-lang"><option value="zh">中文邮件</option><option value="en">英文邮件</option></select><button>免费订阅</button><p>会打开邮箱发到 yuseifudo@muse.ai，请点发送。退订：回复“停止”。</p></form></section>
 <h2 class="section-title" id="mountains">🏔️ 今天山况 Mountains</h2><div class="grid" id="cards"></div>
 <h2 class="section-title">📸 三个问题 Three questions</h2><div class="covers">
@@ -38,7 +49,7 @@ input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:14px;bo
 <section class="card ride"><h2>🚗 Ride Board 拼车 (examples 示例)</h2><p>EXAMPLE: Richmond → Cypress Sat 7 AM, 2 seats, missing 1 person 缺1人</p><p>EXAMPLE: Need ride Vancouver → Seymour night 求拼车</p><p>EXAMPLE: Whistler group missing 1, split gas 分油费</p><p>Peer-arranged, meet public place, no payment guarantee. 自己约，公共场所见面。</p></section>
 <section class="card partner"><h2>🤝 Partner With Us 商家合作</h2><p>Grow with BC riders. Email: <a href="mailto:yuseifudo@muse.ai">yuseifudo@muse.ai</a></p>
 <form onsubmit="partner(event)"><input id="biz" placeholder="Business 商家名" required><input id="who" placeholder="Your name 姓名"><input id="contact" placeholder="Email / WeChat"><select id="type"><option>rental 租板</option><option>lesson 教练</option><option>shop 商店</option><option>shuttle 接送</option><option>other 其他</option></select><textarea id="msg" placeholder="Message 留言"></textarea><button>Email this form to us 发送邮件</button><p>Tap Send in your email app to reach us. 请在邮箱里点发送。</p></form></section>
-<section class="card feedback"><h2>💬 Feedback 反馈</h2><p>Tell us what you want on this site for upcoming updates. 你想网站加什么？告诉我们，下次更新加上。</p><form onsubmit="feedback(event)"><textarea id="fb" placeholder="Your idea 你的想法" required></textarea><button>Email feedback 发送反馈</button><p>Opens your email to yuseifudo@muse.ai — tap Send there to reach us. 会打开邮箱，请点发送。</p></form></section>
+<section class="card feedback" id="feedback"><h2 data-en="💬 1 question: what is missing?" data-zh="💬 1个问题：还缺什么？">💬 1个问题：还缺什么？</h2><p>Tell us what you want on this site for upcoming updates. 你想网站加什么？告诉我们，下次更新加上。</p><form onsubmit="feedback(event)"><textarea id="fb" placeholder="Your idea 你的想法" required></textarea><button>Email feedback 发送反馈</button><p>Opens your email to yuseifudo@muse.ai — tap Send there to reach us. 会打开邮箱，请点发送。</p></form></section>
 </main><footer><span data-en="Opens (approx., owner excluded):" data-zh="打开次数（约数，不含站长）：">打开次数（约数，不含站长）：</span> <b id="visits">…</b> · <span data-en="Today:" data-zh="今日：">今日：</span> <b id="visits-today">…</b> · <span data-en="Source:" data-zh="来源：">来源：</span> <b id="visits-source">…</b><br>
 <span data-en="Anonymous counts only. We store no name, IP, or location." data-zh="只做匿名计数。我们不存姓名、IP或位置。">只做匿名计数。我们不存姓名、IP或位置。</span><br>
 <span data-en="Cover art generated with Gemini for this site. Official cam/road links only, no copied resort frames/logos." data-zh="封面图由Gemini为本站生成。只用官方雪况镜头和路况链接，不复制雪场画面或标志。">封面图由Gemini为本站生成。只用官方雪况镜头和路况链接，不复制雪场画面或标志。</span><br>
@@ -58,17 +69,33 @@ function applyLang(){document.documentElement.lang=zh?'zh':'en';document.title=z
  document.querySelector('.covers').style.display=zh?'':'none';if(D)render()}
 function toggle(){zh=!zh;applyLang()}
 function verdict(v){return zh?({GO:'去',CAUTION:'谨慎',SKIP:'别去'}[v]||v):v}
-function render(){let d=D;checked.textContent=(zh?'更新时间 ':'Checked ')+(d.checked_at||'');
- let m0=d.mountains[0];
- document.getElementById('pick-verdict').textContent=verdict(m0.verdict);
+function val(x){return (x===null||x===undefined||x==='')?'—':x}
+function maxAgeH(d){return (d.freshness&&d.freshness.max_age_hours)||2}
+function ageMin(ts){let t=Date.parse(ts||'');if(isNaN(t))return null;return Math.max(0,Math.round((Date.now()-t)/60000))}
+function isStale(d,ts){let a=ageMin(ts);return a===null||a>maxAgeH(d)*60}
+function fmtChecked(ts){let t=Date.parse(ts||'');if(isNaN(t))return '—';let f=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Vancouver',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});let parts={};f.formatToParts(new Date(t)).forEach(x=>parts[x.type]=x.value);let a=ageMin(ts);let ago=a<60?(zh?a+'分钟前':a+' min ago'):(zh?Math.floor(a/60)+'小时前':Math.floor(a/60)+'h ago');return parts.year+'-'+parts.month+'-'+parts.day+' '+parts.hour+':'+parts.minute+' ('+ago+')'}
+function etaOf(m){if(zh&&m.eta_zh)return m.eta_zh;if(!zh&&m.eta_en)return m.eta_en;let t=String(m.leave_en||m.leave||'').match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);if(!t||m.drive_min==null)return '—';let h=(+t[1]%12)+(t[3].toUpperCase()==='PM'?12:0);let mins=h*60+(+t[2])+m.drive_min;let hh=Math.floor(mins/60)%24,mm=String(mins%60).padStart(2,'0');if(zh)return (hh<12?'上午':'下午')+((hh%12)||12)+':'+mm;return ((hh%12)||12)+':'+mm+' '+(hh<12?'AM':'PM')}
+function accidentOf(m){let a=zh?m.accident_zh:m.accident_en;if(a)return a;let r=zh?(m.road_zh||m.road):(m.road_en||m.road);return '—'+(r?' ('+r+')':'')}
+function sourceOf(m){let label=zh?(m.source_zh||'官网'):(m.source_en||'Official site');return m.url?'<a href="'+m.url+'">'+label+' ↗</a>':'—'}
+function points(m){let L=zh?['天气','出发','到达','事故','价格']:['Weather','Leave','ETA','Accident','Price'];let v=[val(zh?(m.weather_zh||m.weather):(m.weather_en||m.weather)),val(zh?(m.leave_zh||m.leave):(m.leave_en||m.leave)),etaOf(m),accidentOf(m),val(zh?(m.price_zh||m.price):(m.price_en||m.deal))];return L.map((x,i)=>'<li>• '+x+': '+v[i]+'</li>').join('')}
+function render(){let d=D;let ts0=d.checked_at;let stale0=isStale(d,ts0);
+ document.getElementById('checked').textContent=(zh?'检查时间: ':'Checked: ')+fmtChecked(ts0)+(stale0?' · '+(zh?'旧数据':'Stale'):'');
+ let m0=d.mountains[0];let stalePick=isStale(d,m0.checked_at||ts0);
+ document.getElementById('pick-card').classList.toggle('stale-card',stalePick);
+ let pv=document.getElementById('pick-verdict');pv.hidden=stalePick;pv.textContent=verdict(m0.verdict);
+ let ps=document.getElementById('pick-stale');ps.hidden=!stalePick;ps.textContent=zh?'旧数据':'Stale';
  pick.textContent=zh?(m0.name_zh||m0.name):m0.name;
- document.getElementById('pick-snow').innerHTML=(m0.new_snow_cm??'--')+'<small> cm '+(zh?'新雪':'new snow')+'</small>';
- document.getElementById('pick-base').textContent=(zh?'雪底 ':'Base ')+(m0.base_cm??'--')+' cm';
- document.getElementById('pick-weather').textContent=(zh?'天气 ':'Weather ')+(zh?(m0.weather_zh||m0.weather):(m0.weather_en||m0.weather));
- document.getElementById('pick-priority').innerHTML='🚡 '+(zh?'缆车 ':'Lifts ')+(zh?(m0.lifts_zh||m0.lifts):(m0.lifts_en||m0.lifts))+'<br>🛣️ '+(zh?'路况 ':'Road ')+(zh?(m0.road_zh||m0.road):(m0.road_en||m0.road))+'<br>🚗 '+(zh?'出发 ':'Leave ')+(zh?(m0.leave_zh||m0.leave):(m0.leave_en||m0.leave));
- cards.innerHTML=d.mountains.map(m=>`<article class="card"><span class="badge verdict-huge">${verdict(m.verdict)}</span><h2>${zh?(m.name_zh||m.name):m.name}</h2><div class="snow-huge">${m.new_snow_cm??'--'}<small> cm ${zh?'新雪':'new snow'}</small></div><div class="base-big">${zh?'雪底':'Base'} ${m.base_cm??'--'} cm</div><div class="weather-big">${zh?'天气':'Weather'} ${zh?(m.weather_zh||m.weather):(m.weather_en||m.weather)}</div><p class="priority">🚡 ${zh?'缆车':'Lifts'} ${zh?(m.lifts_zh||m.lifts):(m.lifts_en||m.lifts)}<br>🛣️ ${zh?'路况':'Road'} ${zh?(m.road_zh||m.road):(m.road_en||m.road)}<br>🚗 ${zh?'出发':'Leave'} ${zh?(m.leave_zh||m.leave):(m.leave_en||m.leave)}</p><p class="small-info">⛷️ ${zh?'真实滑雪':'Real ski time'} ${m.real_ski_min} ${zh?'分钟':'min'} · ${zh?'车程':'Drive'} ~${m.drive_min} ${zh?'分钟':'min'}<br>💰 ${zh?(m.price_zh||m.price):(m.price_en||m.deal)}<br>❄️ ${zh?(m.snow_zh||m.snow):(m.snow_en||m.snow)}</p><a class="official" href="${m.url}">${zh?'官网':'Official site'} ↗</a></article>`).join('');
+ document.getElementById('pick-snow').innerHTML=val(m0.new_snow_cm)+'<small> cm '+(zh?'新雪':'new snow')+'</small>';
+ document.getElementById('pick-base').textContent=(zh?'雪底 ':'Base ')+val(m0.base_cm)+' cm';
+ document.getElementById('pick-weather').textContent=(zh?'天气 ':'Weather ')+val(zh?(m0.weather_zh||m0.weather):(m0.weather_en||m0.weather));
+ document.getElementById('pick-decision').innerHTML=points(m0);
+ document.getElementById('pick-source').innerHTML=(zh?'来源: ':'Source: ')+sourceOf(m0)+' · '+(zh?'检查时间: ':'Checked: ')+fmtChecked(m0.checked_at||ts0);
+ cards.innerHTML=d.mountains.map(m=>{let ts=m.checked_at||ts0;let st=isStale(d,ts);return `<article class="card${st?' stale-card':''}">${st?`<span class="stale-badge verdict-huge">${zh?'旧数据':'Stale'}</span>`:`<span class="badge verdict-huge">${verdict(m.verdict)}</span>`}<h2>${zh?(m.name_zh||m.name):m.name}</h2><div class="snow-huge">${val(m.new_snow_cm)}<small> cm ${zh?'新雪':'new snow'}</small></div><div class="base-big">${zh?'雪底':'Base'} ${val(m.base_cm)} cm</div><ul class="decision">${points(m)}</ul><p class="small-info">🚡 ${zh?'缆车':'Lifts'}: ${val(zh?(m.lifts_zh||m.lifts):(m.lifts_en||m.lifts))}<br>⛷️ ${zh?'真实滑雪':'Real ski time'}: ${val(m.real_ski_min)} ${zh?'分钟':'min'} · ${zh?'车程':'Drive'}: ~${val(m.drive_min)} ${zh?'分钟':'min'}<br>❄️ ${val(zh?(m.snow_zh||m.snow):(m.snow_en||m.snow))}</p><p class="source-line">${zh?'来源':'Source'}: ${sourceOf(m)} · ${zh?'检查时间':'Checked'}: ${fmtChecked(ts)}</p><a class="official" href="${m.url}">${zh?'官网':'Official site'} ↗</a></article>`}).join('');
+ document.querySelector('.deals').classList.toggle('stale-card',stale0);
+ document.querySelector('.stake').classList.toggle('stale-card',stale0);
  document.getElementById('deals-list').innerHTML=(zh?(d.deals_zh||d.deals):(d.deals_en||d.deals)).map(x=>'<li>'+x+'</li>').join('');
- stake.textContent=zh?(d.stake_trend_zh||d.stake_trend):(d.stake_trend_en||d.stake_trend)}
+ stake.textContent=val(zh?(d.stake_trend_zh||d.stake_trend):(d.stake_trend_en||d.stake_trend))}
+
 
 function newsletter(e){e.preventDefault();let em=document.getElementById('nl-email').value,lg=document.getElementById('nl-lang').value;location.href='mailto:yuseifudo@muse.ai?subject='+encodeURIComponent('PowderBC newsletter signup')+'&body='+encodeURIComponent('Email: '+em+'\nLanguage: '+(lg==='zh'?'Chinese':'English')+'\nSource: GitHub deals site')}
 function feedback(e){e.preventDefault();location.href='mailto:yuseifudo@muse.ai?subject='+encodeURIComponent('BC Mountain feedback')+'&body='+encodeURIComponent(fb.value)}

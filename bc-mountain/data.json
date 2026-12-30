@@ -30,7 +30,12 @@
    "price_en": "Advance online save 27%+",
    "price_zh": "提前网上买省27%+",
    "snow_en": "New snow 17cm, base 1cm, 0°C",
-   "snow_zh": "新雪 17cm，雪底 1cm"
+   "snow_zh": "新雪 17cm，雪底 1cm",
+   "checked_at": "2026-12-29T22:14:00-07:00",
+   "source_en": "Official site",
+   "source_zh": "官网",
+   "accident_en": null,
+   "accident_zh": null
   },
   {
    "name": "Grouse",
@@ -60,7 +65,12 @@
    "price_en": "Night pass / Discovery bundle $219",
    "price_zh": "夜场票 / 新手套餐 $219",
    "snow_en": "New snow 4cm, base 120cm, -3°C",
-   "snow_zh": "新雪 4cm，雪底 120cm"
+   "snow_zh": "新雪 4cm，雪底 120cm",
+   "checked_at": "2026-12-29T22:14:00-07:00",
+   "source_en": "Official site",
+   "source_zh": "官网",
+   "accident_en": null,
+   "accident_zh": null
   },
   {
    "name": "Mt Seymour",
@@ -90,7 +100,12 @@
    "price_en": "3Ski save 44%, Mon night lesson from $49",
    "price_zh": "周一夜场课程 $49起",
    "snow_en": "New snow 1cm, base 126cm, 🌨️ sleet 1°C",
-   "snow_zh": "新雪 1cm，雪底 126cm"
+   "snow_zh": "新雪 1cm，雪底 126cm",
+   "checked_at": "2026-12-29T22:14:00-07:00",
+   "source_en": "Official site",
+   "source_zh": "官网",
+   "accident_en": null,
+   "accident_zh": null
   },
   {
    "name": "Whistler",
@@ -120,7 +135,12 @@
    "price_en": "Advance / lodging bundles, check blackouts",
    "price_zh": "提前买 / 住宿套餐，注意不适用日期",
    "snow_en": "New snow 23cm, base 208cm, -6°C",
-   "snow_zh": "新雪 23cm，雪底 208cm"
+   "snow_zh": "新雪 23cm，雪底 208cm",
+   "checked_at": "2026-12-29T22:14:00-07:00",
+   "source_en": "Official site",
+   "source_zh": "官网",
+   "accident_en": null,
+   "accident_zh": null
   },
   {
    "name": "Big White",
@@ -150,7 +170,12 @@
    "price_en": "Advance up to 20%, Plaza beginner $29",
    "price_zh": "提前买最高省20%，新手区 $29",
    "snow_en": "New snow 1cm, base 108cm, -3°C",
-   "snow_zh": "新雪 1cm，雪底 108cm"
+   "snow_zh": "新雪 1cm，雪底 108cm",
+   "checked_at": "2026-12-29T22:14:00-07:00",
+   "source_en": "Official site",
+   "source_zh": "官网",
+   "accident_en": null,
+   "accident_zh": null
   }
  ],
  "stake_trend": "Whistler 23/208cm -6°C · Cypress 17/1cm 0°C · Grouse 4/120cm -3°C · Seymour 1/126cm 1°C sleet · Big White 1/108cm -3°C (Dec 29, 2026)",
@@ -178,5 +203,12 @@
  "stake_trend_en": "Whistler 23/208cm -6°C · Cypress 17/1cm 0°C · Grouse 4/120cm -3°C · Seymour 1/126cm 1°C sleet · Big White 1/108cm -3°C (Dec 29, 2026)",
  "stake_trend_zh": "惠斯勒 23/208cm -6°C · 赛普拉斯 17/1cm 0°C · 松鸡山 4/120cm -3°C · 西摩山 1/126cm 1°C 冰粒 · 大白山 1/108cm -3°C（2026年12月29日）",
  "note_en": "Snow cm updated Dec 29, 2026 10:14 PM MST.",
- "note_zh": "雪况厘米数已于2026年12月29日晚10:14更新。"
+ "note_zh": "雪况厘米数已于2026年12月29日晚10:14更新。",
+ "freshness": {
+  "max_age_hours": 2,
+  "stale_en": "Stale",
+  "stale_zh": "旧数据",
+  "rule_en": "Checked time + source on every number. Over 2h: grey + Stale, no GO claim. Missing: —. Official site wins.",
+  "rule_zh": "每个数字有检查时间+来源。超过2小时：变灰+旧数据，不说去。没有：—。官网为准。"
+ }
 }
