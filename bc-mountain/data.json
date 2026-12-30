@@ -245,5 +245,69 @@
   "stale_zh": "旧数据",
   "rule_en": "Checked time + source on every number. Over 2h: grey + Stale, no GO claim. Missing: —. Official site wins.",
   "rule_zh": "每个数字有检查时间+来源。超过2小时：变灰+旧数据，不说去。没有：—。官网为准。"
+ },
+ "features": {
+  "next_mountain_vote": {
+   "subject": "PowderBC next mountain vote",
+   "to": "yuseifudo@muse.ai",
+   "options_en": [
+    "Sun Peaks",
+    "Revelstoke",
+    "Other"
+   ],
+   "options_zh": [
+    "森皮克斯",
+    "雷夫尔斯托克",
+    "其他"
+   ],
+   "points_en": [
+    "Now: 6 mountains",
+    "Vote: 1 tap, 10 seconds",
+    "Top vote: added first"
+   ],
+   "points_zh": [
+    "现在：6座山",
+    "投票：点1下，10秒",
+    "票数最高：先加"
+   ]
+  },
+  "mt_washington_ferry": {
+   "ferry_min": "100-120",
+   "total_min_approx": 330,
+   "routes_en": [
+    "Horseshoe Bay → Departure Bay",
+    "Tsawwassen → Duke Point"
+   ],
+   "routes_zh": [
+    "Horseshoe Bay → Departure Bay",
+    "Tsawwassen → Duke Point"
+   ],
+   "schedules_url": "https://www.bcferries.com/routes-fares/schedules",
+   "live_status_url": "https://www.bcferries.com/current-conditions",
+   "snow_report_url": "https://www.mountwashington.ca/the-mountain/snow-report/",
+   "points_en": [
+    "Leave Fri: evening ferry, sleep near Nanaimo, ski Sat",
+    "Leave Sat: morning ferry, ski Sat afternoon + Sun",
+    "Leave Sun: early ferry, long day, check return sailing",
+    "Sailing times: official site only"
+   ],
+   "points_zh": [
+    "周五走：晚上渡轮，住 Nanaimo 附近，周六滑",
+    "周六走：早上渡轮，周六下午 + 周日滑",
+    "周日走：早班渡轮，长途1天，先查回程船",
+    "开船时间：只看官网"
+   ]
+  },
+  "powder_alert": {
+   "subject": "PowderBC powder alert signup",
+   "to": "yuseifudo@muse.ai",
+   "thresholds_cm": [
+    10,
+    20,
+    30
+   ],
+   "stop_en": "Reply STOP",
+   "stop_zh": "回复停止"
+  }
  }
 }
