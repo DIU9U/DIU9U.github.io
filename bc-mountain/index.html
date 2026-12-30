@@ -230,7 +230,8 @@ function renderDecide(){if(!D)return;let ms=D.mountains;if(selPeak>=ms.length)se
  +'<li>• '+L[4]+': '+(zh?'出发 ':'Leave ')+leaveOf(m)+' · ETA '+etaOf(m)+' · '+(zh?'车程 ':'Drive ')+'~'+val(m.drive_min)+(zh?'分钟':'min')+'</li>'
  +'<li>• '+L[5]+': '+beginnerOf(m)+' · '+val(zh?m.price_zh:m.price_en)+'</li>'
  +'<li>• '+L[6]+': '+conf(m)+' · '+(zh?'检查 ':'Checked ')+fmtChecked(m.checked_at||D.checked_at)+'</li>'
- +'<li>• '+L[7]+': <a href="#ride">'+(zh?'拼车板 ↓':'Ride board ↓')+'</a></li></ul>';
+ +'<li>• '+(zh?'停车':'Parking')+': '+(m.name==='Mt Washington'?(zh?'曾报满，查官网':'Reported full, check official'):(zh?'查官网，空位 —':'Check official, spots —'))+' · '+(zh?'早出发30分钟':'Leave 30min earlier')+'</li>'
+ +'<li>• '+(zh?'满了怎么办':'If full')+': '+(zh?'接送车 / 拼车 / 不开车':'Shuttle / carpool / no-car')+' · <a href="#ride">'+(zh?'拼车板 ↓':'Ride board ↓')+'</a></li></ul>';
  drawPeaks()}
 function newsletter(e){e.preventDefault();let em=document.getElementById('nl-email').value,lg=document.getElementById('nl-lang').value;location.href='mailto:yuseifudo@muse.ai?subject='+encodeURIComponent('PowderBC newsletter signup')+'&body='+encodeURIComponent('Email: '+em+'\nLanguage: '+(lg==='zh'?'Chinese':'English')+'\nSource: GitHub deals site')}
 function voteNext(e){e.preventDefault();let v=document.getElementById('vote-mountain').value.split('|'),o=document.getElementById('vote-other').value.trim();let name=zh?v[1]:v[0];let body=zh?('- 下一座山: '+(o||name)+'\n- 来源: GitHub 省钱优惠站'):('- Next mountain: '+(o||name)+'\n- Source: GitHub deals site');location.href='mailto:yuseifudo@muse.ai?subject='+encodeURIComponent('PowderBC next mountain vote')+'&body='+encodeURIComponent(body)}
