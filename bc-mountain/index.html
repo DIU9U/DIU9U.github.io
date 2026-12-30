@@ -230,7 +230,9 @@ function renderDecide(){if(!D)return;let ms=D.mountains;if(selPeak>=ms.length)se
  +'<li>• '+L[4]+': '+(zh?'出发 ':'Leave ')+leaveOf(m)+' · ETA '+etaOf(m)+' · '+(zh?'车程 ':'Drive ')+'~'+val(m.drive_min)+(zh?'分钟':'min')+'</li>'
  +'<li>• '+L[5]+': '+beginnerOf(m)+' · '+val(zh?m.price_zh:m.price_en)+'</li>'
  +'<li>• '+L[6]+': '+conf(m)+' · '+(zh?'检查 ':'Checked ')+fmtChecked(m.checked_at||D.checked_at)+'</li>'
- +'<li>• '+(zh?'停车':'Parking')+': '+(m.name==='Mt Washington'?(zh?'曾报满，查官网':'Reported full, check official'):(zh?'查官网，空位 —':'Check official, spots —'))+' · '+(zh?'早出发30分钟':'Leave 30min earlier')+'</li>'
+ +'<li>• '+(zh?'停车风险（估算）':'Parking risk (estimate)')+': '+(m.name==='Mt Washington'?(zh?'高，曾报满':'High, reported full'):(zh?'未知，查官网':'Unknown, check official'))+' · '+(zh?'空位 —，不编':'Spots —, never guessed')+' · '+(zh?'早出发30分钟':'Leave 30min earlier')+'</li>'
+ +'<li>• '+(zh?'人流（估算）':'Crowd (estimate)')+': '+((m.new_snow_cm||0)>=20?(zh?'高':'High'):(m.new_snow_cm||0)>=10?(zh?'中':'Medium'):(zh?'低/未知':'Low/unknown'))+' · '+(zh?'信号：新雪/周末/官网/用户报告':'Signals: new snow/weekend/official/user reports')+'</li>'
+ +'<li>• <a href="mailto:yuseifudo@muse.ai?subject='+encodeURIComponent('PowderBC crowd report')+'&body='+encodeURIComponent((zh?'山: ':'Mountain: ')+(zh?(m.name_zh||m.name):m.name)+'\n'+(zh?'人流: 低/中/高\n停车: 有位/快满/满了':'Crowd: low/medium/high\nParking: spots/almost full/full'))+'">'+(zh?'1点报告人流/停车':'1-tap report crowd/parking')+'</a></li>'
  +'<li>• '+(zh?'满了怎么办':'If full')+': '+(zh?'接送车 / 拼车 / 不开车':'Shuttle / carpool / no-car')+' · <a href="#ride">'+(zh?'拼车板 ↓':'Ride board ↓')+'</a></li></ul>';
  drawPeaks()}
 function newsletter(e){e.preventDefault();let em=document.getElementById('nl-email').value,lg=document.getElementById('nl-lang').value;location.href='mailto:yuseifudo@muse.ai?subject='+encodeURIComponent('PowderBC newsletter signup')+'&body='+encodeURIComponent('Email: '+em+'\nLanguage: '+(lg==='zh'?'Chinese':'English')+'\nSource: GitHub deals site')}
