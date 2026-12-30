@@ -1,0 +1,69 @@
+{
+ "checked_at": null,
+ "note": "Not checked yet — first official check ~6:45 AM. Estimates only.",
+ "mountains": [
+  {
+   "name": "Cypress",
+   "zh": "Cypress 赛普拉斯",
+   "verdict": "CAUTION",
+   "leave": "7:00 AM from Richmond",
+   "drive_min": 55,
+   "real_ski_min": 300,
+   "snow": "Stake Dec 29 eve: mid ~17cm, base ~1cm",
+   "deal": "Advance online save 27%+",
+   "url": "https://www.cypressmountain.com/mountain-report"
+  },
+  {
+   "name": "Grouse",
+   "zh": "Grouse 松鸡山",
+   "verdict": "CAUTION",
+   "leave": "7:15 AM",
+   "drive_min": 50,
+   "real_ski_min": 300,
+   "snow": "Check official report",
+   "deal": "Night pass / Discovery bundle $219",
+   "url": "https://www.grousemountain.com/web-cams"
+  },
+  {
+   "name": "Mt Seymour",
+   "zh": "Seymour 西摩山",
+   "verdict": "CAUTION",
+   "leave": "7:00 AM",
+   "drive_min": 60,
+   "real_ski_min": 300,
+   "snow": "Stoke-O-Meter stake cam",
+   "deal": "3Ski save 44%, Mon night lesson from $49",
+   "url": "https://mtseymour.ca/the-mountain/todays-conditions-hours"
+  },
+  {
+   "name": "Whistler",
+   "zh": "Whistler 惠斯勒",
+   "verdict": "CAUTION",
+   "leave": "5:45 AM",
+   "drive_min": 150,
+   "real_ski_min": 360,
+   "snow": "Snow stake 1,650m",
+   "deal": "Advance / lodging bundles, check blackouts",
+   "url": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/mountain-cams.aspx"
+  },
+  {
+   "name": "Big White",
+   "zh": "Big White 大白山",
+   "verdict": "CAUTION",
+   "leave": "Weekend trip",
+   "drive_min": 270,
+   "real_ski_min": 420,
+   "snow": "Pow Cam, cleared 3:30 PM",
+   "deal": "Advance up to 20%, Plaza beginner $29",
+   "url": "https://www.bigwhite.com/mountain-conditions/webcams"
+  }
+ ],
+ "stake_trend": "Cypress mid ~17cm / base ~1cm (Dec 29, 8:05 PM visual). Trend builds with 2h reads.",
+ "deals": [
+  "提前网上买，别去窗口 — Cypress 27%+, Sun Peaks/Revelstoke up to 40%",
+  "新手只买新手区票 — beginner area about half price",
+  "夜场最便宜 — night $12.99–$25",
+  "5岁以下基本免费 — kids 5 & under free almost everywhere",
+  "RCR Rockies Card $189 — 1st/4th/7th day free (Fernie/Kicking Horse/Kimberley)"
+ ]
+}
