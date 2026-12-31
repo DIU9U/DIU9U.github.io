@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alala workshop — Aberdeen Square</title>
+  <style>
+    :root {
+      --bg: #f7fbfa;
+      --card: #ffffff;
+      --ink: #172423;
+      --muted: #516866;
+      --accent: #2c6e6a;
+      --accent-soft: #e6f4f2;
+      --line: rgba(20, 20, 20, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--card);
+      box-shadow: 0 0 0 1px var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+    .ribbon {
+      background: #1c1917;
+      color: #f5f5f4;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 8px 12px;
+    }
+    header.hero {
+      background: linear-gradient(160deg, var(--accent-soft) 0%, var(--card) 100%);
+      padding: 28px 22px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .shop-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 27px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .subhead {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.48;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+    main {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .sec-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .cards { display: flex; flex-direction: column; gap: 10px; }
+    .card {
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .card-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card h3 { font-size: 14px; font-weight: 700; margin-bottom: 2px; color: var(--ink); }
+    .card p { font-size: 13px; color: var(--muted); line-height: 1.42; }
+    .info-box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--card);
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-row:first-child { padding-top: 0; }
+    .info-label { color: var(--muted); font-weight: 600; flex-shrink: 0; }
+    .info-val { color: var(--ink); text-align: right; }
+    .ctas { display: flex; flex-direction: column; gap: 10px; }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 12px;
+      transition: opacity 0.15s ease;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-secondary { background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
+    .fine-note { font-size: 12px; color: var(--muted); text-align: center; }
+    footer.mockup-footer {
+      background: #fafaf9;
+      border-top: 1px solid var(--line);
+      padding: 16px 22px 22px;
+      text-align: center;
+      font-size: 11px;
+      color: #57534e;
+      line-height: 1.5;
+    }
+    footer.mockup-footer strong { color: #1c1917; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="ribbon">MOCKUP — not affiliated / 模拟图，非官方</div>
+    <header class="hero">
+      <span class="eyebrow">Aberdeen Square · DIY Craft Studio</span>
+      <div class="shop-name">Alala workshop</div>
+      <h1>Hands-On Perler Bead Art at Aberdeen Square</h1>
+      <p class="subhead">Slow down, design your own bead piece, and take home something handmade in one afternoon.</p>
+      <div class="badge">★ 4.9 · 38 Google reviews</div>
+    </header>
+    <main>
+      <section>
+        <div class="sec-title">Highlights</div>
+        <div class="cards">
+      <div class="card">
+        <div class="card-num">01</div>
+        <div>
+          <h3>DIY Perler Bead Studio</h3>
+          <p>Create custom designs at your own pace in relaxed ~3-hour sessions.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <div>
+          <h3>Friendly Ironing Finish</h3>
+          <p>Smoothly pressed pieces with subtle sparkle and visible bead texture.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <div>
+          <h3>Drop-In Friendly Hours</h3>
+          <p>Tue–Fri 2:00 – 7:00 PM &amp; Sat–Sun 11:00 AM – 7:00 PM (Mon closed).</p>
+        </div>
+      </div>
+        </div>
+      </section>
+      <section>
+        <div class="sec-title">Visit &amp; Hours</div>
+        <div class="info-box">
+      <div class="info-row">
+        <span class="info-label">Address</span>
+        <span class="info-val">4000 Number 3 Rd #2030, Richmond, BC V6X 0J8</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Hours</span>
+        <span class="info-val">Tue–Fri: 2:00 – 7:00 PM<br>Sat–Sun: 11:00 AM – 7:00 PM · Mon: Closed</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Phone</span>
+        <span class="info-val">(236) 886-6657</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Instagram</span>
+        <span class="info-val">@alalaworkshop</span>
+      </div>
+        </div>
+      </section>
+      <section>
+        <div class="sec-title">Connect</div>
+        <div class="ctas">
+      <a class="btn btn-primary" href="https://www.instagram.com/alalaworkshop/" target="_blank" rel="noopener noreferrer">DM @alalaworkshop on Instagram</a>
+      <a class="btn btn-secondary" href="tel:+12368866657">Call (236) 886-6657</a>
+      <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=4000+Number+3+Rd+2030+Richmond+BC+V6X+0J8" target="_blank" rel="noopener noreferrer">Get Directions</a>
+        </div>
+      </section>
+    </main>
+    <footer class="mockup-footer">
+      <div><strong>MOCKUP — not affiliated / 模拟图，非官方</strong></div>
+      <div>Flat <strong>CA$99</strong> — 1 page + 1 edit round · Pay after approval before go-live.</div>
+    </footer>
+  </div>
+</body>
+</html>
