@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>So'o Salon — Richmond, BC</title>
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --surface: #ffffff;
+      --accent: #5a4b41;
+      --accent-soft: #efeae5;
+      --ink: #221e1b;
+      --muted: #625a54;
+      --border: #e6dfd7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .ribbon {
+      background: #1f2328;
+      color: #f6f8fa;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      padding: 7px 12px;
+      font-weight: 600;
+    }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 24px 18px 36px; }
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px 20px 22px; margin-bottom: 18px; }
+    .eyebrow { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+    h1 { font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 10px; color: var(--ink); }
+    .headline { font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+    .subhead { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .rating { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 18px; }
+    .actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn { display: block; text-align: center; text-decoration: none; font-size: 14px; font-weight: 600; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn-secondary { background: var(--bg); color: var(--ink); }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    section { margin-bottom: 18px; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin: 0 2px 10px; font-weight: 700; }
+    .cards { display: flex; flex-direction: column; gap: 10px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 15px 16px; }
+    .card h3 { font-size: 15px; margin-bottom: 4px; color: var(--ink); }
+    .card p { font-size: 13.5px; color: var(--muted); }
+    .visit { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; font-size: 13.5px; }
+    .visit p { margin-bottom: 8px; color: var(--ink); }
+    .hours { list-style: none; margin: 10px 0 12px; padding-top: 10px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    .hours li { margin-bottom: 4px; }
+    .dir-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+    footer { border-top: 1px solid var(--border); padding: 14px 4px 4px; font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.5; }
+    footer .price { margin-top: 4px; color: var(--ink); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="ribbon">MOCKUP — not affiliated / 模拟图，非官方</div>
+  <main class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Brighouse · Richmond, BC</div>
+      <h1>So'o Salon</h1>
+      <p class="headline">Thoughtful cuts, colour, and scalp care in a calm Richmond studio.</p>
+      <p class="subhead">细致沟通、舒缓头皮护理与居家打理指导，轻松拥有适合自己的发型。</p>
+      <p class="rating">4.6 / 5 · 280 Google reviews · 4.8 / 5 Fresha</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.fresha.com/a/soo-salon-richmond-7688-alderbridge-way-sg5bd5lo">Book on Fresha / 预约服务</a>
+        <div class="btn-row">
+          <a class="btn btn-secondary" href="https://www.instagram.com/soosalon/">Instagram @soosalon</a>
+          <a class="btn btn-secondary" href="tel:+17782979927">Call (778) 297-9927</a>
+        </div>
+      </div>
+    </header>
+    <section>
+      <h2>Highlights / 特色亮点</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Personal Consultations / 细致专属沟通</h3>
+          <p>Stylists take time to listen to your hair goals and explain easy at-home maintenance. 耐心倾听需求，并提供实用居家打理技巧。</p>
+        </article>
+        <article class="card">
+          <h3>Scalp Treatments &amp; Colour / 头皮护理与染发</h3>
+          <p>Relaxing scalp care paired with tailored colour and toning services in a bright space. 舒缓头皮护理与个性化染发服务。</p>
+        </article>
+        <article class="card">
+          <h3>Pet- &amp; Kid-Friendly / 宠物与亲子友好</h3>
+          <p>Wheelchair-accessible, environmentally mindful studio with convenient nearby parking. 舒适明亮空间，欢迎带小孩与宠物到访。</p>
+        </article>
+      </div>
+    </section>
+    <section>
+      <h2>Visit &amp; Hours / 地址与营业时间</h2>
+      <div class="visit">
+        <p><strong>7688 Alderbridge Wy #130, Richmond, BC V6X 0P7</strong></p>
+        <p>Instagram: @soosalon · (778) 297-9927</p>
+        <ul class="hours">
+          <li>Tue–Sun / 周二至周日: 11:00 AM – 7:00 PM</li>
+          <li>Mon / 周一: Closed / 休息</li>
+        </ul>
+        <a class="dir-link" href="https://www.google.com/maps/search/?api=1&amp;query=7688+Alderbridge+Wy+%23130+Richmond+BC+V6X+0P7">Open in Google Maps &rarr;</a>
+      </div>
+    </section>
+    <footer>
+      <p>MOCKUP — not affiliated / 模拟图，非官方。仅供 So'o Salon 预览参考。</p>
+      <p class="price">CA$99 &middot; 1 page + 1 edit round &middot; Pay after approval before go-live.</p>
+    </footer>
+  </main>
+</body>
+</html>
