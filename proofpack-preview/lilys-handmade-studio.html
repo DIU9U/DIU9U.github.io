@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lily's Handmade Studio — Richmond, BC</title>
+  <style>
+    :root {
+      --bg: #fdf8f4;
+      --card: #ffffff;
+      --ink: #2b2420;
+      --muted: #6c5e56;
+      --accent: #c86d51;
+      --accent-soft: #f5e2da;
+      --border: #eadfd8;
+      --ribbon-bg: #2b2420;
+      --ribbon-ink: #fdf8f4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      box-shadow: 0 0 0 1px var(--border);
+    }
+    .ribbon {
+      background: var(--ribbon-bg);
+      color: var(--ribbon-ink);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 8px 12px;
+      font-weight: 600;
+    }
+    header {
+      padding: 18px 20px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .tag {
+      font-size: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .hero {
+      padding: 28px 20px 24px;
+      background: linear-gradient(180deg, #fff5ee 0%, var(--bg) 100%);
+    }
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: 27px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-full {
+      grid-column: 1 / -1;
+      background: transparent;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 14px;
+    }
+    .section {
+      padding: 20px;
+    }
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .cards {
+      display: grid;
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .visit {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .visit-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .visit-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .visit-label {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .visit-val {
+      text-align: right;
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 12px;
+      padding: 18px 20px 26px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      background: #f6efe9;
+    }
+    footer strong {
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="ribbon">MOCKUP — not affiliated / 模拟图，非官方</div>
+
+    <header>
+      <div class="brand">Lily's Handmade Studio</div>
+      <div class="tag">Since 2021</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Richmond Craft Studio</div>
+      <h1>Hands-On DIY Crafts &amp; Creative Parties in Richmond</h1>
+      <p>Make moru dolls, cream glue phone stands, and punch needle coasters at your own pace—or host a private creative birthday party for friends and family.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.instagram.com/lilyearrings_official/" target="_blank" rel="noopener">DM on Instagram</a>
+        <a class="btn btn-secondary" href="tel:+17786838860">Call Studio</a>
+        <a class="btn btn-full" href="mailto:lilyearring520@gmail.com">Email: lilyearring520@gmail.com</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">What You Can Make</div>
+      <div class="cards">
+        <div class="card">
+          <h2>40+ DIY Craft Projects</h2>
+          <p>Choose from moru dolls, cream glue phone stands, punch needle coasters, and seasonal handmade gifts.</p>
+        </div>
+        <div class="card">
+          <h2>20+ Guest Birthday Parties</h2>
+          <p>Group-friendly creative celebrations and weekend workshops designed for friends, kids, and team gatherings.</p>
+        </div>
+        <div class="card">
+          <h2>Serving Richmond Since 2021</h2>
+          <p>A welcoming upstairs studio at 4888 Vanguard Rd Unit 206—message @lilyearrings_official to book your spot.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Visit &amp; Contact</div>
+      <div class="visit">
+        <div class="visit-row">
+          <span class="visit-label">Address</span>
+          <span class="visit-val">4888 Vanguard Rd Unit 206, Richmond, BC</span>
+        </div>
+        <div class="visit-row">
+          <span class="visit-label">Hours</span>
+          <span class="visit-val">Fri–Sun: 1:00 PM – 7:00 PM</span>
+        </div>
+        <div class="visit-row">
+          <span class="visit-label">Instagram</span>
+          <span class="visit-val">@lilyearrings_official</span>
+        </div>
+        <div class="visit-row">
+          <span class="visit-label">Phone</span>
+          <span class="visit-val">(778) 683-8860</span>
+        </div>
+        <div class="visit-row">
+          <span class="visit-label">Email</span>
+          <span class="visit-val">lilyearring520@gmail.com</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>MOCKUP — not affiliated / 模拟图，非官方</strong></p>
+      <p style="margin-top:6px;">Flat <strong>CA$99</strong> · 1 page + 1 edit round · Pay after approval before go-live.</p>
+    </footer>
+  </div>
+</body>
+</html>

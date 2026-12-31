@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avenue18 Fine Tea Merchant — Richmond, BC</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --card: #ffffff;
+      --ink: #222622;
+      --muted: #5a6058;
+      --accent: #3d5a45;
+      --accent-soft: #e3ece5;
+      --border: #e1dfd6;
+      --ribbon-bg: #222622;
+      --ribbon-ink: #f7f6f2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      box-shadow: 0 0 0 1px var(--border);
+    }
+    .ribbon {
+      background: var(--ribbon-bg);
+      color: var(--ribbon-ink);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 8px 12px;
+      font-weight: 600;
+    }
+    header {
+      padding: 18px 20px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .tag {
+      font-size: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .hero {
+      padding: 28px 20px 24px;
+      background: linear-gradient(180deg, #eceee6 0%, var(--bg) 100%);
+    }
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: 27px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .tc-sub {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero p.lead {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .section {
+      padding: 20px;
+    }
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .cards {
+      display: grid;
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .visit {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .visit-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .visit-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .visit-label {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .visit-val {
+      text-align: right;
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 12px;
+      padding: 18px 20px 26px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      background: #efede6;
+    }
+    footer strong {
+      color: var(--ink);
+    }
+    .hours-note {
+      font-size: 11px;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="ribbon">MOCKUP — not affiliated / 模拟图，非官方</div>
+
+    <header>
+      <div class="brand">Avenue18</div>
+      <div class="tag">Est. 2001</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Capstan Way Tea Merchant</div>
+      <h1>Fine Loose Teas &amp; Classic Teaware Since 2001</h1>
+      <div class="tc-sub">德國進口花果茶・花草茶・經典茶具</div>
+      <p class="lead">Specialty German-imported loose and flavoured teas alongside Hario syphons and Tokoname and Koransha teapots—serving Richmond for over two decades.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:service@avenue18.ca">Email Inquiry</a>
+        <a class="btn btn-secondary" href="tel:+16042775868">Call Store</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Signature Collection</div>
+      <div class="cards">
+        <div class="card">
+          <h2>German-Imported Loose &amp; Flavoured Teas</h2>
+          <p>Carefully selected fruit, herbal, and classic loose-leaf blends available for retail and wholesale.</p>
+        </div>
+        <div class="card">
+          <h2>Hario Syphons &amp; Brewing Glassware</h2>
+          <p>Precision brewing gear designed to bring out the aroma and clarity of every cup.</p>
+        </div>
+        <div class="card">
+          <h2>Tokoname &amp; Koransha Teapots</h2>
+          <p>Classic Japanese ceramic teapots and giftable teaware curated for daily rituals.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Visit &amp; Contact</div>
+      <div class="visit">
+        <div class="visit-row">
+          <span class="visit-label">Address</span>
+          <span class="visit-val">8388 Capstan Wy #1436, Richmond, BC</span>
+        </div>
+        <div class="visit-row">
+          <span class="visit-label">Hours</span>
+          <span class="visit-val">Tue–Sat: 11:00 AM – 4:00 PM</span>
+        </div>
+        <div class="visit-row">
+          <span class="visit-label">Phone</span>
+          <span class="visit-val">(604) 277-5868</span>
+        </div>
+        <div class="visit-row">
+          <span class="visit-label">Email</span>
+          <span class="visit-val">service@avenue18.ca</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>MOCKUP — not affiliated / 模拟图，非官方</strong></p>
+      <p class="hours-note">Please call ahead to confirm hours (legacy online pages list differing times).</p>
+      <p style="margin-top:6px;">Flat <strong>CA$99</strong> · 1 page + 1 edit round · Pay after approval before go-live.</p>
+    </footer>
+  </div>
+</body>
+</html>
