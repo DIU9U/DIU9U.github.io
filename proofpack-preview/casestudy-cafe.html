@@ -238,6 +238,7 @@ gardencity: {
 id: "gardencity",
 defaultLang: "en",
 langTag: "English (Google Maps listing & @gardencitykosher)",
+hideDigital: true,
 digitalContact: "gcbakery360@gmail.com",
 digitalLabel: { en: "Email Shop", zh: "電郵餅店" },
 digitalUrl: "mailto:gcbakery360@gmail.com",
@@ -324,9 +325,9 @@ pocorit: {
 id: "pocorit",
 defaultLang: "en",
 langTag: "English (Google Maps listing & pocoritcafe.ca)",
-digitalContact: "@cafepocorit",
-digitalLabel: { en: "IG @cafepocorit", zh: "IG @cafepocorit" },
-digitalUrl: "https://www.instagram.com/cafepocorit/",
+digitalContact: "@pocoritcafe",
+digitalLabel: { en: "IG @pocoritcafe", zh: "IG @pocoritcafe" },
+digitalUrl: "https://www.instagram.com/pocoritcafe/",
 name: { en: "Poco Rit Café", zh: "Poco Rit Café" },
 category: { en: "Specialty Café & Bakery · No. 3 Rd", zh: "精品咖啡與烘焙 · 三號路" },
 heroHeadline: {
@@ -334,8 +335,8 @@ en: "Specialty lattes, salt buns & brunch near No. 3 Rd.",
 zh: "三號路精品咖啡、鹽包與早午餐。"
 },
 heroSub: {
-en: "Redesign / mobile refresh pitch (existing Square site: pocoritcafe.ca). Verified IG: @cafepocorit (Croissant Crawl).",
-zh: "網頁重設計／手機版優化提案（已有 Square 網站：pocoritcafe.ca）。已核實 IG：@cafepocorit。"
+en: "Redesign / mobile refresh pitch (existing Square site: pocoritcafe.ca). Verified IG: @pocoritcafe (Croissant Crawl).",
+zh: "網頁重設計／手機版優化提案（已有 Square 網站：pocoritcafe.ca）。已核實 IG：@pocoritcafe。"
 },
 ratingText: { en: "4.1 / 5 (126 Google reviews)", zh: "4.1 / 5（126 個 Google 評價）" },
 phone: "(604) 723-9366",
@@ -355,7 +356,7 @@ zh: "源自近期公開評價——實際價目待店主確認。"
 services: [
 { title: { en: "Cloud Matcha & Pistachio Vienna", zh: "雲朵抹茶與開心果維也納咖啡" }, desc: { en: "Top-praised drinks in recent Google reviews. Prices to confirm.", zh: "近期評價大推飲品。價錢待確認。" }, verified: false },
 { title: { en: "Salt Buns & Avocado Toast", zh: "海鹽麵包與牛油果多士" }, desc: { en: "Mentioned in public reviews. Confirm brunch hours & prices.", zh: "公開評價提及。早午餐時間與收費待確認。" }, verified: false },
-{ title: { en: "IG, Phone & Late Fri–Sat Hours", zh: "已核實 IG、電話與週末晚市" }, desc: { en: "IG @cafepocorit · Fri–Sat open until 10 PM · note existing site pocoritcafe.ca.", zh: "IG @cafepocorit · 週五六開至 10 PM · 已有網站 pocoritcafe.ca。" }, verified: true }
+{ title: { en: "IG, Phone & Late Fri–Sat Hours", zh: "已核實 IG、電話與週末晚市" }, desc: { en: "IG @pocoritcafe · Fri–Sat open until 10 PM · note existing site pocoritcafe.ca.", zh: "IG @pocoritcafe · 週五六開至 10 PM · 已有網站 pocoritcafe.ca。" }, verified: true }
 ],
 trustSummary: {
 en: "4.1 stars across 126 Google reviews (checked Dec 31, 2026; latest 1 wk ago). Warm natural light, friendly baristas, and standout specialty coffee.",
@@ -540,7 +541,7 @@ document.getElementById("shopRoot").innerHTML = `
 <span style="opacity:0.75;font-weight:400;">· ${t.reviewsChecked}</span>
 </div>
 <div class="cta-row">
-<a class="btn btn-primary" href="${shop.digitalUrl}" target="_blank" rel="noopener noreferrer">${shop.digitalLabel[l]}</a>
+${shop.hideDigital ? "" : `<a class="btn btn-primary" href="${shop.digitalUrl}" target="_blank" rel="noopener noreferrer">${shop.digitalLabel[l]}</a>`}
 ${callHeroBtn}
 <a class="btn btn-light" href="${shop.mapUrl}" target="_blank" rel="noopener noreferrer">${t.directionsBtn}</a>
 </div>
