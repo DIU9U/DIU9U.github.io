@@ -87,7 +87,7 @@ input,select,textarea{width:100%;padding:13px;margin:7px 0;border-radius:14px;bo
 <p class="form-note" data-en="• Opens your email to yuseifudo@muse.ai" data-zh="• 会打开邮箱，发到 yuseifudo@muse.ai">• 会打开邮箱，发到 yuseifudo@muse.ai</p>
 <p class="form-note" data-en="• Tap Send there" data-zh="• 请在邮箱里点发送">• 请在邮箱里点发送</p>
 </form></section>
-<section class="card newsletter" id="newsletter"><h2>📬 免费每日山况邮件</h2><p>每天早上：新雪厘米数、车祸路况、查雪胎、新雪消息。免费，随时退订。</p><form onsubmit="newsletter(event)"><input id="nl-email" type="email" placeholder="你的邮箱" required><select id="nl-lang"><option value="zh">中文邮件</option><option value="en">英文邮件</option></select><button>免费订阅</button><p>会打开邮箱发到 yuseifudo@muse.ai，请点发送。退订：回复“停止”。</p></form></section>
+<section class="card newsletter" id="newsletter"><h2 data-en="📬 Free daily mountain email" data-zh="📬 免费每日山况邮件">📬 免费每日山况邮件</h2><p data-en="Every morning: new snow cm, road accidents, tire check, powder news. Free, unsubscribe anytime." data-zh="每天早上：新雪厘米数、车祸路况、查雪胎、新雪消息。免费，随时退订。">每天早上：新雪厘米数、车祸路况、查雪胎、新雪消息。免费，随时退订。</p><form onsubmit="newsletter(event)"><input id="nl-email" type="email" placeholder="你的邮箱" required><select id="nl-lang"><option value="zh">中文邮件</option><option value="en">英文邮件</option></select><button data-en="Subscribe free" data-zh="免费订阅">免费订阅</button><p data-en="Opens your email to yuseifudo@muse.ai, please tap Send. Unsubscribe: reply STOP." data-zh="会打开邮箱发到 yuseifudo@muse.ai，请点发送。退订：回复“停止”。">会打开邮箱发到 yuseifudo@muse.ai，请点发送。退订：回复“停止”。</p></form></section>
 <section class="card alert" id="powder-alert"><h2 data-en="🔔 Powder alert: free" data-zh="🔔 粉雪提醒：免费">🔔 粉雪提醒：免费</h2>
 <ul class="points">
 <li data-en="• Pick: 1 mountain" data-zh="• 选：1座山">• 选：1座山</li>
@@ -169,7 +169,7 @@ function applyLang(){document.documentElement.lang=zh?'zh':'en';document.title=z
  swap(PAIRS,zh);
  document.querySelectorAll('[placeholder]').forEach(el=>{let hit=PH.find(p=>p.includes(el.placeholder));if(hit)el.placeholder=zh?hit[2]:hit[1]});
  document.querySelectorAll('img[alt]').forEach(el=>{let hit=ALTS.find(p=>p.includes(el.alt));if(hit)el.alt=zh?hit[2]:hit[1]});
- document.querySelectorAll('[data-en]').forEach(e=>e.textContent=zh?e.dataset.zh:e.dataset.en);
+ document.querySelectorAll('[data-en]').forEach(e=>e.textContent=zh?e.dataset.zh:e.dataset.en);let nlo=document.querySelectorAll('#nl-lang option');if(nlo.length===2){nlo[0].textContent=zh?'中文邮件':'Chinese email';nlo[1].textContent=zh?'英文邮件':'English email'}
  document.querySelector('.covers').style.display=zh?'':'none';renderPicker();if(D)render()}
 function toggle(){zh=!zh;applyLang()}
 function fmtTime(mins){let m=((mins%1440)+1440)%1440,hh=Math.floor(m/60),mm=String(m%60).padStart(2,'0'),h=(hh%12)||12;return zh?((hh<12?'上午':'下午')+h+':'+mm):(h+':'+mm+' '+(hh<12?'AM':'PM'))}
@@ -236,9 +236,9 @@ function renderDecide(){if(!D)return;let ms=D.mountains;if(selPeak>=ms.length)se
  let L=zh?['今天最佳','明天最佳','雪质','海拔','列治文出发','新手/家庭','信心','拼车']:['Best today','Best tomorrow','Snow quality','Elevation','From Richmond','Beginner/family','Confidence','Carpool'];
  let nm=x=>zh?(x.name_zh||x.name):x.name;
  document.getElementById('decide-panel').innerHTML='<ul class="decision">'
- +'<li>• '+L[0]+': '+nm(bt)+' — '+why(bt)+'</li>'
- +'<li>• '+L[1]+': '+nm(bm)+' — '+why(bm)+' · '+(zh?'预报 —，早上再查':'Forecast —, check in morning')+'</li>'
- +'<li>• '+nm(m)+': '+verdict(m.verdict)+' · '+(m.new_snow_cm==null?'—':m.new_snow_cm+'cm')+' · '+(zh?'雪底 ':'Base ')+(m.base_cm==null?'—':m.base_cm+'cm')+' · '+val(zh?m.weather_zh:m.weather_en)+'</li>'
+ +'<li>• '+L[0]+': '+(isStale(D,D.checked_at)?(zh?'未知（旧数据）':'Unknown (stale)'):nm(bt)+' — '+why(bt))+'</li>'
+ +'<li>• '+L[1]+': '+(isStale(D,D.checked_at)?(zh?'未知（旧数据）':'Unknown (stale)'):nm(bm)+' — '+why(bm))+' · '+(zh?'预报 —，早上再查':'Forecast —, check in morning')+'</li>'
+ +'<li>• '+nm(m)+': '+(isStale(D,m.checked_at||D.checked_at)?(zh?'旧数据':'Stale'):verdict(m.verdict))+' · '+(m.new_snow_cm==null?'—':m.new_snow_cm+'cm')+' · '+(zh?'雪底 ':'Base ')+(m.base_cm==null?'—':m.base_cm+'cm')+' · '+val(zh?m.weather_zh:m.weather_en)+'</li>'
  +'<li>• '+L[2]+': '+quality(m)+' · '+L[3]+': '+(ELEV[m.name]||'—')+'m</li>'
  +'<li>• '+L[4]+': '+(zh?'出发 ':'Leave ')+leaveOf(m)+' · ETA '+etaOf(m)+' · '+(zh?'车程 ':'Drive ')+'~'+val(m.drive_min)+(zh?'分钟':'min')+'</li>'
  +'<li>• '+L[5]+': '+beginnerOf(m)+' · '+val(zh?m.price_zh:m.price_en)+'</li>'
