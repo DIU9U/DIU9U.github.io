@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pawty Bakery — Small-Batch Pet Bakery</title>
+<style>
+:root{--bg:#F8F6F0;--surface:#FFFFFF;--ink:#232B24;--muted:#556157;--accent:#3F6248;--accent-ink:#FFFFFF;--border:#DCE0D4;--ribbon-bg:#EAECE2;--ribbon-ink:#3B4A3E;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans TC','PingFang TC',Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;}
+.ribbon{background:var(--ribbon-bg);color:var(--ribbon-ink);text-align:center;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:7px 12px;border-bottom:1px solid var(--border);}
+.wrap{max-width:440px;margin:0 auto;padding:0 18px 32px;}
+.hero{padding:30px 0 22px;border-bottom:1px solid var(--border);}
+.kicker{font-size:11px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+h1{font-family:Georgia, 'Times New Roman', serif;font-size:28px;line-height:1.18;font-weight:700;letter-spacing:-0.01em;margin-bottom:10px;}
+.headline{font-size:17px;line-height:1.38;font-weight:600;color:var(--ink);margin-bottom:8px;}
+.subhead{font-size:14px;line-height:1.5;color:var(--muted);}
+.cta-row{display:flex;flex-direction:column;gap:10px;margin:20px 0 6px;}
+.btn{display:block;text-align:center;text-decoration:none;font-size:14px;font-weight:600;padding:13px 16px;border-radius:10px;border:1px solid var(--border);transition:opacity .15s ease;}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+.btn-secondary{background:var(--surface);color:var(--ink);}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.section-label{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px;}
+.cards{display:flex;flex-direction:column;gap:12px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;}
+.card-tag{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.04em;margin-bottom:4px;}
+.card h2{font-size:15px;font-weight:700;line-height:1.35;margin-bottom:5px;color:var(--ink);}
+.card p{font-size:13.5px;line-height:1.5;color:var(--muted);}
+.info-box{margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:13px;color:var(--muted);}
+.info-box strong{color:var(--ink);font-weight:600;}
+.info-line{padding:4px 0;}
+.info-line + .info-line{border-top:1px solid var(--border);margin-top:4px;padding-top:8px;}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);font-size:11.5px;line-height:1.55;color:var(--muted);text-align:center;}
+.footer-price{margin-top:6px;font-weight:600;color:var(--ink);}
+@media(min-width:600px){.wrap{padding:0 22px 44px;}.hero{padding-top:38px;}h1{font-size:32px;}}
+</style>
+</head>
+<body>
+<div class="ribbon">MOCKUP — not affiliated</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="kicker">Richmond, BC · Pickup Only</div>
+    <h1>Pawty Bakery</h1>
+    <p class="headline">Small-batch pet treats made for happy tails</p>
+    <p class="subhead">Handcrafted natural snacks and custom celebration cakes for Richmond pickup.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://pawty-bakery.square.site/s/shop" target="_blank" rel="noopener noreferrer">Shop Treats on Square</a>
+<div class="btn-grid">
+  <a class="btn btn-secondary" href="https://linktr.ee/pawtybakery.ca" target="_blank" rel="noopener noreferrer">DM @pawtybakery.ca</a>
+  <a class="btn btn-secondary" href="mailto:info@pawtybakery.ca">Email Us</a>
+</div>
+<a class="btn btn-secondary" href="https://pawty-bakery.square.site/faq" target="_blank" rel="noopener noreferrer">Pickup FAQ &amp; Notice Times</a>
+    </div>
+  </header>
+  <section aria-label="From the Bakery">
+    <div class="section-label">From the Bakery</div>
+    <div class="cards">
+      <article class="card"><div class="card-tag">01 · Wholesome Ingredients</div><h2>Real Fruit, Veggie &amp; Turmeric Powders</h2><p>Handcrafted in small batches using natural fruit, vegetable, and turmeric powders with no unnecessary clutter.</p></article>
+<article class="card"><div class="card-tag">02 · Fan Favourite · CA$17.99</div><h2>Wild Salmon Ringies</h2><p>A crunchy small-batch favourite shared with our 4.4K Instagram community of pet parents.</p></article>
+<article class="card"><div class="card-tag">03 · Custom Cakes</div><h2>5 Business Days' Notice</h2><p>Whole celebration cakes require 5 business days' notice. Pickup at the entrance of Richmond Curling Club (5540 Hollybridge Way).</p></article>
+    </div>
+  </section>
+  <section class="info-box" aria-label="Studio details">
+    <div class="info-line"><strong>Pickup Point:</strong> 5540 Hollybridge Way, Richmond, BC V7C 4N3 (Richmond Curling Club entrance; pickup only)</div>
+<div class="info-line"><strong>Instagram:</strong> @pawtybakery.ca</div>
+<div class="info-line"><strong>Email:</strong> info@pawtybakery.ca</div>
+  </section>
+  <footer>
+    <div>MOCKUP — not affiliated with Pawty Bakery.</div>
+    <div class="footer-price">CA$99 · 1 page + 1 edit round · Pay after approval before go-live.</div>
+  </footer>
+</main>
+</body>
+</html>
