@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Richmond Shops 4–9 Preview Hub — ProofPack Local</title>
+<style>
+:root {
+--bg: #f6f4f0;
+--surface: #ffffff;
+--surface-alt: #f0ece5;
+--ink: #1e1b18;
+--ink-muted: #625b54;
+--border: #e3dcd2;
+--radius: 16px;
+--radius-sm: 10px;
+--shadow: 0 8px 28px rgba(30, 27, 24, 0.08);
+--shadow-sm: 0 2px 10px rgba(30, 27, 24, 0.04);
+--accent: #2c4a3e;
+--accent-dark: #1d322a;
+--accent-soft: #e6efe9;
+--highlight: #b4692c;
+--highlight-soft: #faede1;
+}
+body[data-shop="capstan"] { --accent: #1d5b6e; --accent-dark: #123b47; --accent-soft: #e5f1f5; --highlight: #2a8c82; --highlight-soft: #e5f4f2; }
+body[data-shop="marine"]  { --accent: #2a4b6d; --accent-dark: #1b3147; --accent-soft: #e8eff6; --highlight: #b0743a; --highlight-soft: #f8efe6; }
+body[data-shop="eastern"] { --accent: #3d5239; --accent-dark: #273524; --accent-soft: #e9efe7; --highlight: #a96d3c; --highlight-soft: #f7eee5; }
+body[data-shop="soul"]    { --accent: #3e5c58; --accent-dark: #283c3a; --accent-soft: #e7f0ef; --highlight: #b37352; --highlight-soft: #f8eee8; }
+body[data-shop="sakos"]   { --accent: #2d3748; --accent-dark: #1a202c; --accent-soft: #e8edf2; --highlight: #c05621; --highlight-soft: #f9ebe4; }
+body[data-shop="taos"]    { --accent: #743229; --accent-dark: #4f211b; --accent-soft: #f6eae8; --highlight: #c47d2a; --highlight-soft: #faf1e3; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+background: var(--bg);
+color: var(--ink);
+line-height: 1.55;
+overflow-x: hidden;
+padding-bottom: 36px;
+}
+/* Hub Bar */
+.hub-bar {
+background: #141210;
+color: #f4efe8;
+padding: 10px 12px;
+position: sticky;
+top: 0;
+z-index: 50;
+border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.hub-inner {
+max-width: 1020px;
+margin: 0 auto;
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+.hub-top-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+}
+.hub-title {
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+color: #d6cdc2;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+.lang-toggle {
+display: inline-flex;
+background: rgba(255, 255, 255, 0.12);
+border-radius: 999px;
+padding: 2px;
+flex-shrink: 0;
+}
+.lang-btn {
+border: none;
+background: transparent;
+color: #cfc6bb;
+font-size: 11px;
+font-weight: 700;
+padding: 4px 10px;
+border-radius: 999px;
+cursor: pointer;
+font-family: inherit;
+}
+.lang-btn.active {
+background: #fff;
+color: #141210;
+}
+.shop-tabs {
+display: flex;
+gap: 6px;
+overflow-x: auto;
+padding-bottom: 2px;
+-webkit-overflow-scrolling: touch;
+scrollbar-width: none;
+}
+.shop-tabs::-webkit-scrollbar { display: none; }
+.shop-tab {
+border: 1px solid rgba(255, 255, 255, 0.18);
+background: rgba(255, 255, 255, 0.06);
+color: #e6dfd6;
+font-size: 12px;
+font-weight: 600;
+padding: 7px 11px;
+border-radius: 9px;
+cursor: pointer;
+font-family: inherit;
+white-space: nowrap;
+flex-shrink: 0;
+transition: all 0.15s ease;
+}
+.shop-tab.active {
+background: #fff;
+color: #141210;
+border-color: #fff;
+font-weight: 800;
+}
+.preview-ribbon {
+background: #b03a2e;
+color: #fff;
+font-size: 12px;
+font-weight: 700;
+text-align: center;
+padding: 8px 14px;
+letter-spacing: 0.02em;
+}
+.container {
+max-width: 980px;
+margin: 0 auto;
+padding: 18px 14px 28px;
+}
+/* Hero */
+.hero-card {
+background: linear-gradient(145deg, var(--accent) 0%, var(--accent-dark) 100%);
+color: #faf7f2;
+border-radius: 22px;
+padding: 24px 20px;
+box-shadow: var(--shadow);
+display: grid;
+gap: 18px;
+position: relative;
+overflow: hidden;
+}
+.hero-card::after {
+content: "";
+position: absolute;
+inset: 0;
+background: radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.14), transparent 52%);
+pointer-events: none;
+}
+.hero-content { position: relative; z-index: 1; }
+.badge {
+display: inline-flex;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 0.04em;
+background: rgba(255, 255, 255, 0.16);
+border: 1px solid rgba(255, 255, 255, 0.25);
+color: #fff;
+padding: 4px 10px;
+border-radius: 999px;
+margin-bottom: 10px;
+}
+.hero-card h1 {
+font-size: clamp(24px, 5.8vw, 36px);
+line-height: 1.18;
+letter-spacing: -0.02em;
+margin-bottom: 10px;
+font-weight: 800;
+}
+.hero-sub {
+font-size: 14px;
+color: rgba(250, 247, 242, 0.92);
+max-width: 580px;
+margin-bottom: 16px;
+}
+.rating-strip {
+display: inline-flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 6px;
+background: rgba(0, 0, 0, 0.22);
+padding: 7px 12px;
+border-radius: 10px;
+font-size: 13px;
+font-weight: 600;
+margin-bottom: 16px;
+}
+.stars { color: #f6c453; letter-spacing: 0.06em; }
+.cta-row {
+display: grid;
+grid-template-columns: 1fr;
+gap: 9px;
+}
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 7px;
+min-height: 45px;
+padding: 10px 15px;
+border-radius: 12px;
+font-size: 14px;
+font-weight: 700;
+text-decoration: none;
+border: 1px solid transparent;
+cursor: pointer;
+font-family: inherit;
+}
+.btn-primary { background: var(--highlight); color: #fff; }
+.btn-light { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: rgba(255, 255, 255, 0.32); }
+.btn-outline { background: var(--surface); color: var(--accent); border-color: var(--accent); }
+.btn-accent { background: var(--accent); color: #fff; }
+.hero-visual {
+position: relative;
+z-index: 1;
+background: rgba(255, 255, 255, 0.08);
+border: 1px solid rgba(255, 255, 255, 0.16);
+border-radius: 16px;
+padding: 16px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+gap: 8px;
+}
+.hero-visual span { font-size: 11px; color: rgba(250, 247, 242, 0.88); font-weight: 600; }
+.section { margin-top: 24px; }
+.section-head { margin-bottom: 12px; }
+.eyebrow {
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+color: var(--highlight);
+margin-bottom: 3px;
+display: block;
+}
+.section-head h2 { font-size: 20px; line-height: 1.25; }
+.section-sub { font-size: 13px; color: var(--ink-muted); margin-top: 3px; }
+.cards-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.info-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.trust-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 16px;
+box-shadow: var(--shadow-sm);
+}
+.service-row {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+gap: 8px;
+margin-bottom: 6px;
+}
+.service-name { font-size: 15px; font-weight: 700; }
+.sample-pill {
+font-size: 10px;
+font-weight: 700;
+background: var(--highlight-soft);
+color: #7c4b23;
+padding: 3px 7px;
+border-radius: 6px;
+white-space: nowrap;
+flex-shrink: 0;
+}
+.verified-pill {
+font-size: 10px;
+font-weight: 700;
+background: var(--accent-soft);
+color: var(--accent-dark);
+padding: 3px 7px;
+border-radius: 6px;
+white-space: nowrap;
+flex-shrink: 0;
+}
+.service-desc { font-size: 13px; color: var(--ink-muted); }
+.info-row {
+display: flex;
+justify-content: space-between;
+gap: 10px;
+padding: 8px 0;
+border-bottom: 1px solid #efeae2;
+font-size: 13.5px;
+}
+.info-row:last-child { border-bottom: none; padding-bottom: 0; }
+.info-label { color: var(--ink-muted); }
+.info-val { font-weight: 700; text-align: right; }
+.addr-box {
+background: var(--surface-alt);
+border-radius: var(--radius-sm);
+padding: 12px;
+font-size: 14px;
+margin: 10px 0 12px;
+}
+.qr-box {
+background: #1b1917;
+color: #f6f1ea;
+border-radius: var(--radius);
+padding: 16px;
+display: flex;
+align-items: center;
+gap: 14px;
+}
+.qr-graphic {
+background: #fff;
+padding: 7px;
+border-radius: 10px;
+flex-shrink: 0;
+text-align: center;
+}
+.qr-graphic span {
+display: block;
+font-size: 9px;
+font-weight: 800;
+color: #1b1917;
+margin-top: 2px;
+letter-spacing: 0.08em;
+}
+.qr-copy h3 { font-size: 15px; margin-bottom: 4px; }
+.qr-copy p { font-size: 12px; color: #d6cdc2; }
+.shop-footer {
+margin-top: 24px;
+border-top: 1px solid var(--border);
+padding-top: 16px;
+text-align: center;
+font-size: 12px;
+color: var(--ink-muted);
+display: grid;
+gap: 6px;
+justify-items: center;
+}
+.proofpack-chip {
+display: inline-flex;
+background: var(--accent-soft);
+color: var(--accent-dark);
+font-weight: 700;
+font-size: 11px;
+padding: 5px 12px;
+border-radius: 999px;
+}
+.toast {
+position: fixed;
+bottom: 20px;
+left: 50%;
+transform: translateX(-50%) translateY(16px);
+background: #1b1917;
+color: #fff;
+padding: 10px 16px;
+border-radius: 999px;
+font-size: 13px;
+font-weight: 600;
+z-index: 60;
+opacity: 0;
+pointer-events: none;
+transition: all 0.2s ease;
+max-width: 92vw;
+text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (min-width: 640px) {
+.cta-row { grid-template-columns: repeat(3, auto); justify-content: start; }
+.cards-grid { grid-template-columns: repeat(2, 1fr); }
+.info-grid { grid-template-columns: repeat(2, 1fr); }
+.hero-card { grid-template-columns: 1.45fr 0.75fr; align-items: center; padding: 34px 30px; }
+}
+@media (min-width: 820px) {
+.trust-grid { grid-template-columns: 1.3fr 0.9fr; align-items: stretch; }
+}
+</style>
+</head>
+<body data-shop="capstan">
+<div class="hub-bar">
+<div class="hub-inner">
+<div class="hub-top-row">
+<div class="hub-title" id="hubTitle">Richmond Shops 4–9 Preview Hub — ProofPack Local</div>
+<div class="lang-toggle" role="group" aria-label="Language switch">
+<button type="button" class="lang-btn active" id="langEn">EN</button>
+<button type="button" class="lang-btn" id="langZh">繁體中文</button>
+</div>
+</div>
+<div class="shop-tabs" role="tablist" aria-label="Select Richmond shop">
+<button type="button" class="shop-tab active" data-shop-tab="capstan">#4 Capstan Dental</button>
+<button type="button" class="shop-tab" data-shop-tab="marine">#5 Marine Arts</button>
+<button type="button" class="shop-tab" data-shop-tab="eastern">#6 New Eastern</button>
+<button type="button" class="shop-tab" data-shop-tab="soul">#7 Soul Physio</button>
+<button type="button" class="shop-tab" data-shop-tab="sakos">#8 Sakos Auto</button>
+<button type="button" class="shop-tab" data-shop-tab="taos">#9 TAOS CAFE</button>
+</div>
+</div>
+</div>
+<div class="preview-ribbon" id="previewRibbon">
+DEMO PREVIEW — Draft mockup by ProofPack Local (Not official site)
+</div>
+<main class="container" id="shopRoot"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+const UI = {
+en: {
+hubTitle: "Richmond Shops 4–9 Preview Hub — ProofPack Local",
+ribbon: "DEMO PREVIEW — Draft mockup by ProofPack Local (Not official site)",
+servicesEyebrow: "Services & Highlights",
+visitEyebrow: "Hours & Location",
+trustEyebrow: "Verified Google Trust Proof",
+hoursHeading: "Opening Hours",
+locationHeading: "Location & Contact",
+verifiedBadge: "Verified Public Info",
+sampleBadge: "[Sample — confirm with owner]",
+directionsBtn: "Get Directions",
+callBtn: "Call",
+copyPhoneBtn: "Copy Phone",
+qrTitle: "Optional Counter QR Card",
+qrDesc: "Links guests at checkout straight to your mobile page or real Google review link — trust proof only, not the whole pitch.",
+footerNote: "Draft mockup using verified public listing data only. Unverified services, prices, and notes are labeled [Sample — confirm with owner]. No official endorsement implied.",
+footerTag: "Draft mockup by ProofPack Local · Richmond, BC",
+copiedToast: "Copied phone:",
+reviewsChecked: "Google Maps · checked Dec 31, 2026",
+noPhoneNote: "No public phone listed on Google Maps — confirm direct contact with owner.",
+langNoteLabel: "Public language signal:"
+},
+zh: {
+hubTitle: "列治文小店 4–9 號預覽中心 — ProofPack Local",
+ribbon: "DEMO PREVIEW — ProofPack Local 示範草稿（非官方網站）",
+servicesEyebrow: "服務與特色",
+visitEyebrow: "營業時間與地址",
+trustEyebrow: "已核實 Google 信任證明",
+hoursHeading: "營業時間",
+locationHeading: "地址與聯絡",
+verifiedBadge: "已核實公開資料",
+sampleBadge: "[範例 — 待店主確認]",
+directionsBtn: "獲取路線",
+callBtn: "致電",
+copyPhoneBtn: "複製電話",
+qrTitle: "可選櫃檯 QR 立牌",
+qrDesc: "放於結帳處讓客人掃碼開啟手機頁面或留下真實 Google 評價——僅作信任證明。",
+footerNote: "本頁僅使用已核實公開資料製作示範草稿。未核實服務與價格已標明 [範例 — 待店主確認]，非官方認可頁面。",
+footerTag: "示範草稿由 ProofPack Local 製作 · 列治文 BC",
+copiedToast: "已複製電話：",
+reviewsChecked: "Google 地圖 · 2026年12月31日核實",
+noPhoneNote: "Google 地圖未列出公開電話——待向店主確認聯絡方式。",
+langNoteLabel: "公開語言標記："
+}
+};
+const SHOPS = {
+capstan: {
+id: "capstan",
+defaultLang: "en",
+langTag: "both (EN + Mandarin/Cantonese noted in Google reviews)",
+name: { en: "Capstan Dental - Dr. Nicole Kwong", zh: "Capstan Dental - Dr. Nicole Kwong" },
+category: { en: "Dental Clinic · Capstan SkyTrain", zh: "牙科診所 · Capstan 天車站旁" },
+heroHeadline: {
+en: "Gentle, modern dental care next to Capstan Station.",
+zh: "位於 Capstan 天車站旁的現代化細心牙科診所。"
+},
+heroSub: {
+en: "Verified hours, direct phone, website link, and directions in one clean mobile page for new patients.",
+zh: "為新病人整合已核實營業時間、電話、網站連結與路線導航的一頁式手機門面。"
+},
+ratingText: { en: "5.0 / 5 (7 Google reviews)", zh: "5.0 / 5（7 個 Google 評價）" },
+phone: "(604) 907-3388",
+telHref: "tel:+16049073388",
+address: "3388 Number 3 Rd #202, Richmond, BC V6X 0X2",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x5486750048ca9ebf:0xddc111d1eae4f75?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+primaryLabel: { en: "Visit Website", zh: "前往診所網站" },
+primaryUrl: "https://capstandental.ca/",
+hours: [
+{ day: { en: "Mon – Wed", zh: "星期一至三" }, time: { en: "10:00 AM – 6:00 PM", zh: "10:00 AM – 6:00 PM" } },
+{ day: { en: "Thu – Fri, Sun", zh: "星期四、五、日" }, time: { en: "Closed", zh: "休息" } },
+{ day: { en: "Saturday", zh: "星期六" }, time: { en: "10:00 AM – 5:00 PM", zh: "10:00 AM – 5:00 PM" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><path d="M32 34c0-9 7-14 16-14s16 5 16 14c0 11-5 24-8 38-1 4-5 4-6 0l-2-12-2 12c-1 4-5 4-6 0-3-14-8-27-8-38Z" fill="#FAF7F2"/></svg>`,
+visualCaption: { en: "Draft Layout · Dental Clinic", zh: "草稿版面 · 牙科診所" },
+servicesNote: {
+en: "Fees and full procedure list are not extracted from capstandental.ca — placeholder cards marked [Sample — confirm with owner].",
+zh: "未能擷取詳細收費及項目表——未核實項目均已標記 [範例 — 待店主確認]。"
+},
+services: [
+{ title: { en: "Dental Cleaning & Checkups", zh: "洗牙及口腔檢查" }, desc: { en: "Placeholder slot — confirm new-patient exam details & insurance billing with clinic.", zh: "預留位置——待診所確認新症檢查及保險直付詳情。" }, verified: false },
+{ title: { en: "Fillings & Restorative Care", zh: "補牙及修復治療" }, desc: { en: "Placeholder slot — confirm treatment options and pricing with Dr. Kwong's team.", zh: "預留位置——待診所確認療程選項與收費。" }, verified: false },
+{ title: { en: "Steps from Capstan SkyTrain", zh: "毗鄰 Capstan 天車站" }, desc: { en: "Verified public reviews highlight easy SkyTrain access and building parking.", zh: "公開 Google 評價提及交通方便，鄰近天車站及備有大樓泊車。" }, verified: true }
+],
+trustSummary: {
+en: "5.0 stars across 7 Google reviews (most recent edited 2 weeks ago). Reviewers describe a clean, brand-new clinic and thorough, gentle care from Dr. Nicole Kwong and staff.",
+zh: "Google 顯示 5.0 星（7 個評價，最新更新於 2 週前）。病人讚揚診所簇新整潔，Dr. Nicole Kwong 講解詳盡且溫柔細心。"
+}
+},
+marine: {
+id: "marine",
+defaultLang: "en",
+langTag: "unknown (English Google listing; no website found)",
+name: { en: "Marine Arts Gifts & Souvenirs", zh: "Marine Arts Gifts & Souvenirs" },
+category: { en: "Gifts & Souvenirs · Steveston", zh: "禮品與紀念品 · Steveston" },
+heroHeadline: {
+en: "Local Canadiana & unique souvenirs on Bayview St.",
+zh: "位於漁人碼頭 Bayview St 的特色加拿大紀念品與禮品。"
+},
+heroSub: {
+en: "Help visiting shoppers find your daily Steveston hours and walk straight to your door — phone/email to be confirmed by owner.",
+zh: "協助遊客一按查看每日營業時間與步行路線——電話及電郵待店主確認。"
+},
+ratingText: { en: "4.3 / 5 (8 Google reviews)", zh: "4.3 / 5（8 個 Google 評價）" },
+phone: "",
+telHref: "",
+address: "3800 Bayview St, Richmond, BC V7E 6K7",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x5485e1d8dde719db:0x8f47400e027aa55b?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+primaryLabel: { en: "Open Google Maps", zh: "開啟 Google 地圖" },
+primaryUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x5485e1d8dde719db:0x8f47400e027aa55b?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+hours: [
+{ day: { en: "Monday – Sunday", zh: "星期一至日" }, time: { en: "10:00 AM – 7:30 PM", zh: "10:00 AM – 7:30 PM" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><rect x="26" y="40" width="44" height="32" rx="4" fill="#FAF7F2"/><rect x="22" y="30" width="52" height="12" rx="3" fill="#E3B37E"/><rect x="44" y="30" width="8" height="42" fill="#2A4B6D"/></svg>`,
+visualCaption: { en: "Draft Layout · Steveston Retail", zh: "草稿版面 · Steveston 禮品店" },
+servicesNote: {
+en: "Exact product pricing and phone/social links are not publicly listed — confirm details with owner before launch.",
+zh: "公開資料未載明商品價格及電話／社交連結——上線前須向店主確認。"
+},
+services: [
+{ title: { en: "Canadiana & Indigenous Art Gifts", zh: "加拿大特色與原住民藝術禮品" }, desc: { en: "Public review highlights Indigenous and Canadiana souvenirs inside. Prices to confirm with owner.", zh: "公開評價提及店內精選原住民及加拿大紀念品。價格待店主確認。" }, verified: false },
+{ title: { en: "Small Keepsakes & Knickknacks", zh: "精緻小物與紀念品" }, desc: { en: "Placeholder slot — feature best-selling visitor gifts and price ranges after owner OK.", zh: "預留位置——待店主提供熱賣禮品及價位範圍。" }, verified: false },
+{ title: { en: "Open Daily on Bayview St", zh: "Bayview St 每日營業" }, desc: { en: "Verified Google Maps hours: Mon–Sun, 10:00 AM – 7:30 PM.", zh: "Google 地圖已核實營業時間：星期一至日 10:00 AM – 7:30 PM。" }, verified: true }
+],
+trustSummary: {
+en: "4.3 stars across 8 Google reviews (most recent visible 1–2 years ago). Reviewers note friendly customer service and a surprisingly wide souvenir selection inside.",
+zh: "Google 顯示 4.3 星（8 個評價，最新可見 1–2 年前）。客人讚揚服務友善，店內選擇比外觀更豐富。"
+}
+},
+eastern: {
+id: "eastern",
+defaultLang: "en",
+
+
+langTag: "unknown (English listing; no website found)",
+name: { en: "New Eastern Medicine Center", zh: "New Eastern Medicine Center" },
+category: { en: "Acupuncture & TCM Clinic · Odlin Cres", zh: "針灸與中醫診所 · Odlin Cres" },
+heroHeadline: {
+en: "Experienced acupuncture & traditional Chinese medicine in Richmond.",
+zh: "列治文經驗針灸與中醫調理診所。"
+},
+heroSub: {
+en: "Verified clinic hours, direct phone, and Odlin Crescent directions — ready for real service & insurance details.",
+zh: "整合已核實應診時間、電話及 Odlin Crescent 路線——可按需要加上收費與保險詳情。"
+},
+ratingText: { en: "5.0 / 5 (9 Google reviews)", zh: "5.0 / 5（9 個 Google 評價）" },
+phone: "(604) 270-2286",
+telHref: "tel:+16042702286",
+address: "8877 Odlin Cres Ste 135, Richmond, BC V6X 3Z7",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x5486752414250e09:0xb642fb4245703ae5?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+primaryLabel: { en: "Call Clinic", zh: "致電診所" },
+primaryUrl: "tel:+16042702286",
+hours: [
+{ day: { en: "Mon–Wed, Fri–Sat", zh: "星期一至三、五、六" }, time: { en: "12:00 PM – 6:00 PM", zh: "12:00 PM – 6:00 PM" } },
+{ day: { en: "Thu, Sun", zh: "星期四、日" }, time: { en: "Closed", zh: "休息" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><path d="M48 70C48 52 34 38 24 34c8-2 20 6 24 18 4-12 16-20 24-18-10 4-24 18-24 36Z" fill="#FAF7F2"/><path d="M48 70V28" stroke="#D9A875" stroke-width="4" stroke-linecap="round"/></svg>`,
+visualCaption: { en: "Draft Layout · TCM & Acupuncture", zh: "草稿版面 · 中醫與針灸" },
+servicesNote: {
+en: "Consultation rates and insurance coverage details are not publicly listed — labeled [Sample — confirm with owner].",
+zh: "診金及保險覆蓋細節未公開——已標記為 [範例 — 待店主確認]。"
+},
+services: [
+{ title: { en: "Acupuncture & Acupressure", zh: "針灸及穴位推拿" }, desc: { en: "Mentioned in public Google reviews. Exact session duration and fees to confirm with clinic.", zh: "公開 Google 評價提及。實際療程時間及收費待診所確認。" }, verified: false },
+{ title: { en: "Herbal Medicine Consultations", zh: "中草藥調理諮詢" }, desc: { en: "Mentioned in public Google reviews. Confirm initial visit pricing with owner.", zh: "公開 Google 評價提及。初診收費待診所確認。" }, verified: false },
+{ title: { en: "Direct Phone Booking", zh: "電話預約查詢" }, desc: { en: "Verified clinic phone: (604) 270-2286.", zh: "已核實診所電話：(604) 270-2286。" }, verified: true }
+],
+trustSummary: {
+en: "5.0 stars across 9 Google reviews (latest visible 5 months ago). Patients highlight clear diagnoses, ethical non-over-treatment, and effective acupuncture care.",
+zh: "Google 顯示 5.0 星（9 個評價，最新於 5 個月前）。病人讚揚診斷清晰、唔會過度治療，針灸與調理效果理想。"
+}
+},
+soul: {
+id: "soul",
+defaultLang: "en",
+langTag: "English (Google Maps listing & soulphysio.com)",
+name: { en: "Soul Physiotherapy & Pelvic Floor Health Clinic", zh: "Soul Physiotherapy & Pelvic Floor Health Clinic" },
+category: { en: "Physiotherapy · Westminster Hwy", zh: "物理治療 · Westminster Hwy" },
+heroHeadline: {
+en: "Specialized physiotherapy & postpartum pelvic floor care.",
+zh: "專業物理治療及產後盆底肌復康護理。"
+},
+heroSub: {
+en: "Put your early-morning hours, phone number, soulphysio.com link, and directions in one calm mobile page.",
+zh: "一頁式清晰手機門面展示早間應診時間、電話、網站連結與診所路線。"
+},
+ratingText: { en: "5.0 / 5 (12 Google reviews)", zh: "5.0 / 5（12 個 Google 評價）" },
+phone: "(604) 303-0369",
+telHref: "tel:+16043030369",
+address: "7031 Westminster Hwy #185, Richmond, BC V6X 3J7",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x54860b5b26007147:0x448ec75f8da6a50d?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+primaryLabel: { en: "Visit soulphysio.com", zh: "前往 soulphysio.com" },
+primaryUrl: "https://soulphysio.com/",
+hours: [
+{ day: { en: "Mon – Tue", zh: "星期一至二" }, time: { en: "7:00 AM – 3:10 PM", zh: "7:00 AM – 3:10 PM" } },
+{ day: { en: "Wednesday", zh: "星期三" }, time: { en: "7:00 AM – 4:15 PM", zh: "7:00 AM – 4:15 PM" } },
+{ day: { en: "Thursday", zh: "星期四" }, time: { en: "7:00 AM – 5:20 PM", zh: "7:00 AM – 5:20 PM" } },
+{ day: { en: "Fri / Sat", zh: "星期五 / 六" }, time: { en: "7 AM–12:20 PM / 7 AM–1:25 PM", zh: "7 AM–12:20 PM / 7 AM–1:25 PM" } },
+{ day: { en: "Sunday", zh: "星期日" }, time: { en: "Closed", zh: "休息" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><path d="M48 70S24 55 24 38c0-8 6-14 14-14 5 0 8 3 10 6 2-3 5-6 10-6 8 0 14 6 14 14 0 17-24 32-24 32Z" fill="#FAF7F2"/></svg>`,
+visualCaption: { en: "Draft Layout · Physiotherapy", zh: "草稿版面 · 物理治療" },
+servicesNote: {
+en: "Session rates and direct-billing info are not extracted here — confirm exact pricing with clinic.",
+zh: "單次收費及保險直付詳情待向診所確認。"
+},
+services: [
+{ title: { en: "Postpartum & Pelvic Floor Physio", zh: "產後及盆底肌物理治療" }, desc: { en: "Highlighted in clinic name & public reviews. Fees & session length to confirm with owner.", zh: "見於診所名稱及公開評價。收費及療程時間待確認。" }, verified: false },
+{ title: { en: "General Pain & Injury Rehab", zh: "一般痛症與創傷復康" }, desc: { en: "Placeholder slot — confirm treatment areas & ICBC/MSP billing options with clinic.", zh: "預留位置——待確認治療範圍及 ICBC/保險選項。" }, verified: false },
+{ title: { en: "Early 7:00 AM Openings", zh: "早上 7:00 開始應診" }, desc: { en: "Verified Google Maps hours open Mon–Sat at 7:00 AM.", zh: "Google 地圖核實週一至六早上 7:00 開門。" }, verified: true }
+],
+trustSummary: {
+en: "5.0 stars across 12 Google reviews (latest visible 6 months ago). Long-time clients praise Ji-Seon Kim's skill in postpartum and general physiotherapy care.",
+zh: "Google 顯示 5.0 星（12 個評價，最新於 6 個月前）。長期病人讚揚 Ji-Seon Kim 專業細心。"
+}
+},
+sakos: {
+id: "sakos",
+defaultLang: "en",
+langTag: "English (YellowPages & Birdeye English listings)",
+name: { en: "Sakos Auto Service Ltd", zh: "Sakos Auto Service Ltd" },
+category: { en: "Auto Repair & Inspections · Bridgeport", zh: "汽車維修與安全檢查 · Bridgeport" },
+heroHeadline: {
+en: "Honest, straightforward auto repair on Bridgeport Rd.",
+zh: "位於 Bridgeport Rd 的誠實可靠汽車維修店。"
+},
+heroSub: {
+en: "No owned website yet — give local drivers one clean mobile page for weekday hours, direct phone, and shop directions.",
+zh: "目前未有自家網站——為本地車主提供一頁清晰平日營業時間、致電預約及路線導航。"
+},
+ratingText: { en: "3.9 / 5 (15 Google reviews)", zh: "3.9 / 5（15 個 Google 評價）" },
+phone: "(604) 724-7665",
+telHref: "tel:+16047247665",
+address: "12291 Bridgeport Rd, Richmond, BC V6V 1J4",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x54867507e37608e1:0xe4378c7e364847c6?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+primaryLabel: { en: "Call Shop", zh: "致電預約" },
+primaryUrl: "tel:+16047247665",
+hours: [
+{ day: { en: "Monday – Friday", zh: "星期一至五" }, time: { en: "10:00 AM – 4:00 PM", zh: "10:00 AM – 4:00 PM" } },
+{ day: { en: "Sat – Sun", zh: "星期六、日" }, time: { en: "Closed", zh: "休息" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><path d="M36 62l24-24M62 28a10 10 0 0 0-13 13l-21 21a5 5 0 0 0 7 7l21-21a10 10 0 0 0 13-13l-6 6-5-5 6-6Z" stroke="#FAF7F2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+visualCaption: { en: "Draft Layout · Auto Service", zh: "草稿版面 · 汽車維修" },
+servicesNote: {
+en: "Shop labour rates and full repair menu are not publicly listed — confirm details with owner.",
+zh: "工時收費及詳細維修項目未公開——待向店主確認。"
+},
+services: [
+{ title: { en: "Out-of-Province Safety Inspections", zh: "跨省安全檢查" }, desc: { en: "Mentioned in public Google review. Confirm current inspection fee & booking lead time with owner.", zh: "公開 Google 評價提及。收費及預約需時待店主確認。" }, verified: false },
+{ title: { en: "General Maintenance & Diagnostics", zh: "一般保養及故障診斷" }, desc: { en: "Placeholder slot — confirm makes/models serviced and pricing with owner.", zh: "預留位置——待確認維修車種及報價。" }, verified: false },
+{ title: { en: "Weekday Hours & Direct Line", zh: "平日營業及電話查詢" }, desc: { en: "Verified Google Maps hours: Mon–Fri 10:00 AM – 4:00 PM · (604) 724-7665.", zh: "Google 地圖核實：週一至五 10:00 AM – 4:00 PM · (604) 724-7665。" }, verified: true }
+],
+trustSummary: {
+en: "3.9 stars across 15 Google reviews (verified Dec 31, 2026; earlier snapshot showed 14 on Maps / 15 on Birdeye). Positive reviews highlight Sako's honesty and straightforward inspections.",
+zh: "Google 顯示 3.9 星（15 個評價，2026年12月31日核實；早前快照為 14 個）。正面評價讚揚師傅誠實直接。"
+}
+},
+taos: {
+id: "taos",
+defaultLang: "en",
+langTag: "both (EN + Traditional Chinese 陶李食堂 on Google Maps)",
+name: { en: "TAOS CAFE (陶李食堂)", zh: "陶李食堂 TAOS CAFE" },
+category: { en: "HK-Style Cafe · Admiralty Centre", zh: "港式茶記 · 置地廣場美食廣場" },
+heroHeadline: {
+en: "Hearty Hong Kong–style cafe comfort in Admiralty Centre.",
+zh: "置地廣場美食廣場嘅抵食港式茶記滋味。"
+},
+heroSub: {
+en: "Bilingual mobile menu placeholder with daily hours, cash-only heads-up, Instagram link, and directions.",
+zh: "雙語手機版面整合每日營業時間、只收現金提示、IG 連結及導航。"
+},
+ratingText: { en: "4.4 / 5 (27 Google reviews)", zh: "4.4 / 5（27 個 Google 評價）" },
+phone: "(236) 338-6638",
+telHref: "tel:+12363386638",
+address: "8700 McKim Way Unit 2088, Richmond, BC V6X 2H8",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x54867535eeb0307d:0xa2d18a45be06b045?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+primaryLabel: { en: "IG @taos_cafe", zh: "IG @taos_cafe" },
+primaryUrl: "https://www.instagram.com/taos_cafe/",
+hours: [
+{ day: { en: "Monday – Sunday", zh: "星期一至日" }, time: { en: "9:00 AM – 4:30 PM", zh: "9:00 AM – 4:30 PM" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><path d="M30 42h30v22a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12V42Z" fill="#FAF7F2"/><path d="M60 47h6a7 7 0 0 1 0 14h-6" stroke="#FAF7F2" stroke-width="5"/><path d="M38 28c0-4 4-6 4-10M50 28c0-4 4-6 4-10" stroke="#F4D7B4" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+visualCaption: { en: "Draft Layout · HK Cafe", zh: "草稿版面 · 港式茶記" },
+servicesNote: {
+en: "Dishes below reflect public Google review mentions only — current menu prices & cash-only policy should be confirmed with owner.",
+zh: "以下菜式僅源自公開 Google 評價提及——最新餐牌價格及付款方式待店主確認。"
+},
+services: [
+{ title: { en: "Chicken Steak & Egg Club (雞扒三明治加厚蛋)", zh: "雞扒三明治加厚蛋" }, desc: { en: "Mentioned in public review with HK milk tea. Confirm current combo price with owner.", zh: "公開評價推薦配港式熱奶茶。最新套餐價格待店主確認。" }, verified: false },
+{ title: { en: "Green Onion Chop Rice & Fried Noodles", zh: "蔥油豬/雞扒飯及炒麵" }, desc: { en: "Mentioned in public review as lunch specials. Exact current prices to confirm.", zh: "公開評價提及午市特餐。最新價錢待確認。" }, verified: false },
+{ title: { en: "Classic Red Bean Milk (紅豆冰)", zh: "經典紅豆冰" }, desc: { en: "Mentioned in public review. Confirm current availability & price.", zh: "公開評價提及。最新供應及價格待確認。" }, verified: false },
+{ title: { en: "Cash-Only Note (from reviews)", zh: "只收現金提示（見公開評價）" }, desc: { en: "Public review notes cash-only payment — verify with owner before launching.", zh: "公開評價提及只收現金——正式上線前請與店主核實。" }, verified: false }
+],
+trustSummary: {
+en: "4.4 stars across 27 Google reviews (latest visible 9–12 months ago). Popular for affordable HK-style breakfast sandwiches, milk tea, and lunch combos inside Admiralty Centre.",
+zh: "Google 顯示 4.4 星（27 個評價，最新可見約 9–12 個月前）。以置地廣場內實惠港式早餐三文治、奶茶同午市套餐受歡迎。"
+}
+}
+};
+let state = { shopId: "capstan", lang: "en" };
+const toastEl = document.getElementById("toast");
+let toastTimer = null;
+function showToast(msg) {
+toastEl.textContent = msg;
+toastEl.classList.add("show");
+if (toastTimer) clearTimeout(toastTimer);
+toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+}
+function render() {
+const shop = SHOPS[state.shopId];
+const t = UI[state.lang];
+const l = state.lang;
+document.body.setAttribute("data-shop", shop.id);
+document.documentElement.lang = l === "zh" ? "zh-Hant" : "en";
+document.getElementById("hubTitle").textContent = t.hubTitle;
+document.getElementById("previewRibbon").textContent = t.ribbon;
+document.getElementById("langEn").classList.toggle("active", l === "en");
+document.getElementById("langZh").classList.toggle("active", l === "zh");
+document.querySelectorAll(".shop-tab").forEach((b) => {
+b.classList.toggle("active", b.getAttribute("data-shop-tab") === shop.id);
+});
+const hoursHtml = shop.hours
+.map((h) => `<div class="info-row"><span class="info-label">${h.day[l]}</span><span class="info-val">${h.time[l]}</span></div>`)
+.join("");
+const servicesHtml = shop.services
+.map((s) => `
+<article class="card">
+<div class="service-row">
+<div class="service-name">${s.title[l]}</div>
+<span class="${s.verified ? "verified-pill" : "sample-pill"}">${s.verified ? t.verifiedBadge : t.sampleBadge}</span>
+</div>
+<p class="service-desc">${s.desc[l]}</p>
+</article>`)
+.join("");
+const callHeroBtn = shop.phone
+? `<a class="btn btn-light" href="${shop.telHref}">${t.callBtn} ${shop.phone}</a>`
+: `<button type="button" class="btn btn-light" id="noPhoneHeroBtn">${t.callBtn}: N/A</button>`;
+const contactActionRow = shop.phone
+? `<button type="button" class="btn btn-outline" style="flex:1;" id="copyPhoneBtn">${t.copyPhoneBtn}: ${shop.phone}</button>`
+: `<span style="font-size:12px;color:var(--ink-muted);display:block;margin-bottom:8px;">${t.noPhoneNote}</span>`;
+document.getElementById("shopRoot").innerHTML = `
+<section class="hero-card">
+<div class="hero-content">
+<div class="badge">${shop.category[l]}</div>
+<h1>${shop.name[l]}</h1>
+<p class="hero-sub">${shop.heroHeadline[l]} ${shop.heroSub[l]}</p>
+<div class="rating-strip">
+<span class="stars">★</span>
+<span>${shop.ratingText[l]}</span>
+<span style="opacity:0.75;font-weight:400;">· ${t.reviewsChecked}</span>
+</div>
+<div class="cta-row">
+<a class="btn btn-primary" href="${shop.primaryUrl}" target="_blank" rel="noopener noreferrer">${shop.primaryLabel[l]}</a>
+${callHeroBtn}
+<a class="btn btn-light" href="${shop.mapUrl}" target="_blank" rel="noopener noreferrer">${t.directionsBtn}</a>
+</div>
+</div>
+<div class="hero-visual">
+${shop.icon}
+<span>${shop.visualCaption[l]}</span>
+</div>
+</section>
+<section class="section">
+<div class="section-head">
+<span class="eyebrow">${t.servicesEyebrow}</span>
+<h2>${shop.name[l]}</h2>
+<p class="section-sub">${shop.servicesNote[l]}</p>
+</div>
+<div class="cards-grid">${servicesHtml}</div>
+</section>
+<section class="section">
+<div class="section-head">
+<span class="eyebrow">${t.visitEyebrow}</span>
+<h2>${t.locationHeading}</h2>
+</div>
+<div class="info-grid">
+<div class="card">
+<div class="service-row">
+<div class="service-name">${t.hoursHeading}</div>
+<span class="verified-pill">${t.verifiedBadge}</span>
+</div>
+${hoursHtml}
+</div>
+<div class="card">
+<div class="service-row">
+<div class="service-name">${t.locationHeading}</div>
+<span class="verified-pill">${t.verifiedBadge}</span>
+</div>
+<div class="addr-box">
+<strong>${shop.name[l]}</strong>
+<div>${shop.address}</div>
+<div style="font-size:11px;color:var(--ink-muted);margin-top:6px;">${t.langNoteLabel} ${shop.langTag}</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;flex-direction:column;">
+${contactActionRow}
+<a class="btn btn-accent" style="width:100%;" href="${shop.mapUrl}" target="_blank" rel="noopener noreferrer">${t.directionsBtn}</a>
+</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="section-head">
+<span class="eyebrow">${t.trustEyebrow}</span>
+<h2>Google Reviews &amp; Counter QR</h2>
+</div>
+<div class="trust-grid">
+<div class="card">
+<div class="service-row">
+<div class="service-name"><span class="stars" style="color:#c98a22;">★</span> ${shop.ratingText[l]}</div>
+<span class="verified-pill">${t.reviewsChecked}</span>
+</div>
+<p class="service-desc" style="color:var(--ink);font-size:14px;">${shop.trustSummary[l]}</p>
+</div>
+<aside class="qr-box">
+<div class="qr-graphic" aria-hidden="true">
+<svg width="60" height="60" viewBox="0 0 64 64">
+<rect width="64" height="64" fill="#fff"/>
+<rect x="4" y="4" width="18" height="18" fill="#1b1917"/><rect x="7" y="7" width="12" height="12" fill="#fff"/><rect x="10" y="10" width="6" height="6" fill="#1b1917"/>
+<rect x="42" y="4" width="18" height="18" fill="#1b1917"/><rect x="45" y="7" width="12" height="12" fill="#fff"/><rect x="48" y="10" width="6" height="6" fill="#1b1917"/>
+<rect x="4" y="42" width="18" height="18" fill="#1b1917"/><rect x="7" y="45" width="12" height="12" fill="#fff"/><rect x="10" y="48" width="6" height="6" fill="#1b1917"/>
+<rect x="26" y="26" width="12" height="12" fill="#2c4a3e"/><rect x="29" y="29" width="6" height="6" fill="#fff"/>
+<rect x="44" y="28" width="6" height="5" fill="#1b1917"/><rect x="54" y="28" width="6" height="8" fill="#1b1917"/>
+<rect x="28" y="44" width="6" height="6" fill="#1b1917"/><rect x="44" y="48" width="12" height="8" fill="#1b1917"/>
+</svg>
+<span>SAMPLE QR</span>
+</div>
+<div class="qr-copy">
+<h3>${t.qrTitle}</h3>
+<p>${t.qrDesc}</p>
+</div>
+</aside>
+</div>
+</section>
+<footer class="shop-footer">
+<p>${t.footerNote}</p>
+<span class="proofpack-chip">${t.footerTag}</span>
+</footer>
+`;
+const copyBtn = document.getElementById("copyPhoneBtn");
+if (copyBtn) {
+copyBtn.addEventListener("click", () => {
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(shop.phone).catch(() => {});
+} else {
+const ta = document.createElement("textarea");
+ta.value = shop.phone;
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy"); } catch (e) {}
+document.body.removeChild(ta);
+}
+showToast(t.copiedToast + " " + shop.phone);
+});
+}
+const noPhoneBtn = document.getElementById("noPhoneHeroBtn");
+if (noPhoneBtn) {
+noPhoneBtn.addEventListener("click", () => showToast(t.noPhoneNote));
+}
+}
+document.querySelectorAll(".shop-tab").forEach((btn) => {
+btn.addEventListener("click", () => {
+state.shopId = btn.getAttribute("data-shop-tab");
+state.lang = SHOPS[state.shopId].defaultLang;
+render();
+window.scrollTo({ top: 0, behavior: "smooth" });
+});
+});
+document.getElementById("langEn").addEventListener("click", () => { state.lang = "en"; render(); });
+document.getElementById("langZh").addEventListener("click", () => { state.lang = "zh"; render(); });
+render();
+})();
+</script>
+</body>
+</html>
