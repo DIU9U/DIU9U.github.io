@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Richmond Shops 10–15 Preview Hub (Digital-Verified) — ProofPack Local</title>
+<style>
+:root {
+--bg: #f6f4f0;
+--surface: #ffffff;
+--surface-alt: #f0ece5;
+--ink: #1e1b18;
+--ink-muted: #625b54;
+--border: #e3dcd2;
+--radius: 16px;
+--radius-sm: 10px;
+--shadow: 0 8px 28px rgba(30, 27, 24, 0.08);
+--shadow-sm: 0 2px 10px rgba(30, 27, 24, 0.04);
+--accent: #2c4a3e;
+--accent-dark: #1d322a;
+--accent-soft: #e6efe9;
+--highlight: #b4692c;
+--highlight-soft: #faede1;
+}
+body[data-shop="gardencity"] { --accent: #6c4a2e; --accent-dark: #49311e; --accent-soft: #f4ece5; --highlight: #c07a2c; --highlight-soft: #faf1e4; }
+body[data-shop="casestudy"]  { --accent: #2d4c3e; --accent-dark: #1c3228; --accent-soft: #e6efe9; --highlight: #b4692c; --highlight-soft: #f9ede1; }
+body[data-shop="pocorit"]    { --accent: #4e4238; --accent-dark: #332b24; --accent-soft: #f0ece8; --highlight: #b86c34; --highlight-soft: #faf0e6; }
+body[data-shop="cameohome"]       { --accent: #24333d; --accent-dark: #172128; --accent-soft: #e7eef2; --highlight: #c25934; --highlight-soft: #faeae4; }
+body[data-shop="bestofbritish"]     { --accent: #7a2f29; --accent-dark: #521f1b; --accent-soft: #f7eae8; --highlight: #c98126; --highlight-soft: #faf1e2; }
+body[data-shop="stevestonbakery"] { --accent: #6e3f28; --accent-dark: #4a2a1a; --accent-soft: #f5ebe5; --highlight: #c47d2a; --highlight-soft: #faf1e3; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+background: var(--bg);
+color: var(--ink);
+line-height: 1.55;
+overflow-x: hidden;
+padding-bottom: 36px;
+}
+.hub-bar {
+background: #141210;
+color: #f4efe8;
+padding: 10px 12px;
+position: sticky;
+top: 0;
+z-index: 50;
+border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.hub-inner { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.hub-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hub-title {
+font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+text-transform: uppercase; color: #d6cdc2;
+white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lang-toggle { display: inline-flex; background: rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 2px; flex-shrink: 0; }
+.lang-btn {
+border: none; background: transparent; color: #cfc6bb;
+font-size: 11px; font-weight: 700; padding: 4px 10px;
+border-radius: 999px; cursor: pointer; font-family: inherit;
+}
+.lang-btn.active { background: #fff; color: #141210; }
+.shop-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.shop-tabs::-webkit-scrollbar { display: none; }
+.shop-tab {
+border: 1px solid rgba(255, 255, 255, 0.18);
+background: rgba(255, 255, 255, 0.06);
+color: #e6dfd6; font-size: 12px; font-weight: 600;
+padding: 7px 11px; border-radius: 9px; cursor: pointer;
+font-family: inherit; white-space: nowrap; flex-shrink: 0;
+}
+.shop-tab.active { background: #fff; color: #141210; border-color: #fff; font-weight: 800; }
+.preview-ribbon {
+background: #b03a2e; color: #fff; font-size: 12px;
+font-weight: 700; text-align: center; padding: 8px 14px; letter-spacing: 0.02em;
+}
+.container { max-width: 980px; margin: 0 auto; padding: 18px 14px 28px; }
+.hero-card {
+background: linear-gradient(145deg, var(--accent) 0%, var(--accent-dark) 100%);
+color: #faf7f2; border-radius: 22px; padding: 24px 20px;
+box-shadow: var(--shadow); display: grid; gap: 18px;
+position: relative; overflow: hidden;
+}
+.hero-card::after {
+content: ""; position: absolute; inset: 0;
+background: radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.14), transparent 52%);
+pointer-events: none;
+}
+.hero-content { position: relative; z-index: 1; }
+.badge {
+display: inline-flex; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.25);
+color: #fff; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+.hero-card h1 { font-size: clamp(24px, 5.8vw, 36px); line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 10px; font-weight: 800; }
+.hero-sub { font-size: 14px; color: rgba(250, 247, 242, 0.92); max-width: 580px; margin-bottom: 16px; }
+.rating-strip {
+display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px;
+background: rgba(0, 0, 0, 0.22); padding: 7px 12px; border-radius: 10px;
+font-size: 13px; font-weight: 600; margin-bottom: 16px;
+}
+.stars { color: #f6c453; letter-spacing: 0.06em; }
+.cta-row { display: grid; grid-template-columns: 1fr; gap: 9px; }
+.btn {
+display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+min-height: 45px; padding: 10px 15px; border-radius: 12px;
+font-size: 14px; font-weight: 700; text-decoration: none;
+border: 1px solid transparent; cursor: pointer; font-family: inherit;
+}
+.btn-primary { background: var(--highlight); color: #fff; }
+.btn-light { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: rgba(255, 255, 255, 0.32); }
+.btn-outline { background: var(--surface); color: var(--accent); border-color: var(--accent); }
+.btn-accent { background: var(--accent); color: #fff; }
+.hero-visual {
+position: relative; z-index: 1; background: rgba(255, 255, 255, 0.08);
+border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 16px;
+padding: 16px; display: flex; flex-direction: column;
+align-items: center; justify-content: center; text-align: center; gap: 8px;
+}
+.hero-visual span { font-size: 11px; color: rgba(250, 247, 242, 0.88); font-weight: 600; }
+.section { margin-top: 24px; }
+.section-head { margin-bottom: 12px; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--highlight); margin-bottom: 3px; display: block; }
+.section-head h2 { font-size: 20px; line-height: 1.25; }
+.section-sub { font-size: 13px; color: var(--ink-muted); margin-top: 3px; }
+.cards-grid, .info-grid, .trust-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-sm); }
+.service-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+.service-name { font-size: 15px; font-weight: 700; }
+.sample-pill { font-size: 10px; font-weight: 700; background: var(--highlight-soft); color: #7c4b23; padding: 3px 7px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
+.verified-pill { font-size: 10px; font-weight: 700; background: var(--accent-soft); color: var(--accent-dark); padding: 3px 7px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
+.service-desc { font-size: 13px; color: var(--ink-muted); }
+.info-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #efeae2; font-size: 13.5px; }
+.info-row:last-child { border-bottom: none; padding-bottom: 0; }
+.info-label { color: var(--ink-muted); }
+.info-val { font-weight: 700; text-align: right; }
+.addr-box { background: var(--surface-alt); border-radius: var(--radius-sm); padding: 12px; font-size: 14px; margin: 10px 0 12px; }
+.qr-box { background: #1b1917; color: #f6f1ea; border-radius: var(--radius); padding: 16px; display: flex; align-items: center; gap: 14px; }
+.qr-graphic { background: #fff; padding: 7px; border-radius: 10px; flex-shrink: 0; text-align: center; }
+.qr-graphic span { display: block; font-size: 9px; font-weight: 800; color: #1b1917; margin-top: 2px; letter-spacing: 0.08em; }
+.qr-copy h3 { font-size: 15px; margin-bottom: 4px; }
+.qr-copy p { font-size: 12px; color: #d6cdc2; }
+.shop-footer { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 16px; text-align: center; font-size: 12px; color: var(--ink-muted); display: grid; gap: 6px; justify-items: center; }
+.proofpack-chip { display: inline-flex; background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; font-size: 11px; padding: 5px 12px; border-radius: 999px; }
+.toast {
+position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px);
+background: #1b1917; color: #fff; padding: 10px 16px; border-radius: 999px;
+font-size: 13px; font-weight: 600; z-index: 60; opacity: 0; pointer-events: none;
+transition: all 0.2s ease; max-width: 92vw; text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (min-width: 640px) {
+.cta-row { grid-template-columns: repeat(3, auto); justify-content: start; }
+.cards-grid, .info-grid { grid-template-columns: repeat(2, 1fr); }
+.hero-card { grid-template-columns: 1.45fr 0.75fr; align-items: center; padding: 34px 30px; }
+}
+@media (min-width: 820px) {
+.trust-grid { grid-template-columns: 1.3fr 0.9fr; align-items: stretch; }
+}
+</style>
+</head>
+<body data-shop="gardencity">
+<div class="hub-bar">
+<div class="hub-inner">
+<div class="hub-top-row">
+<div class="hub-title" id="hubTitle">Richmond Shops 10–15 Preview Hub — ProofPack Local</div>
+<div class="lang-toggle" role="group" aria-label="Language switch">
+<button type="button" class="lang-btn active" id="langEn">EN</button>
+<button type="button" class="lang-btn" id="langZh">繁體中文</button>
+</div>
+</div>
+<div class="shop-tabs" role="tablist" aria-label="Select Richmond shop">
+<button type="button" class="shop-tab active" data-shop-tab="gardencity">#10 Garden City Bakery</button>
+<button type="button" class="shop-tab" data-shop-tab="casestudy">#11 Casestudy Cafe</button>
+<button type="button" class="shop-tab" data-shop-tab="pocorit">#12 Poco Rit Café</button>
+<button type="button" class="shop-tab" data-shop-tab="cameohome">#13 CameoHome LTD</button>
+<button type="button" class="shop-tab" data-shop-tab="bestofbritish">#14 Best of British</button>
+<button type="button" class="shop-tab" data-shop-tab="stevestonbakery">#15 Steveston Bakery</button>
+</div>
+</div>
+</div>
+<div class="preview-ribbon" id="previewRibbon">
+Unofficial concept, not affiliated — Draft mockup by ProofPack Local
+</div>
+<main class="container" id="shopRoot"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+const UI = {
+en: {
+hubTitle: "Richmond Shops 10–15 Preview Hub (Digital-Verified) — ProofPack Local",
+ribbon: "Unofficial concept, not affiliated — Draft mockup by ProofPack Local",
+servicesEyebrow: "Services & Highlights",
+visitEyebrow: "Hours & Location",
+trustEyebrow: "Verified Google Trust Proof",
+hoursHeading: "Opening Hours",
+locationHeading: "Location & Digital Contact",
+verifiedBadge: "Verified Public Info",
+sampleBadge: "[Sample — confirm with owner]",
+directionsBtn: "Get Directions",
+callBtn: "Call",
+copyContactBtn: "Copy Contact",
+qrTitle: "Optional Counter QR Card",
+qrDesc: "Links guests at checkout straight to your mobile page or real Google review link — trust proof only, not the whole pitch.",
+footerNote: "Unofficial concept, not affiliated. Flat CA$99 (1 page + 1 edit round; custom domain extra in shop's own name; pay after approval, before go-live). Unverified items labeled [Sample — confirm with owner].",
+footerTag: "Draft mockup by ProofPack Local · Richmond, BC",
+copiedToast: "Copied:",
+reviewsChecked: "Google Maps · checked Dec 31, 2026",
+langNoteLabel: "Public language signal:",
+digitalContactLabel: "Verified digital contact:"
+},
+zh: {
+hubTitle: "列治文小店 10–15 號預覽中心（已核實數碼聯絡）— ProofPack Local",
+ribbon: "非官方概念稿，與店家無關 — ProofPack Local 示範草稿",
+servicesEyebrow: "服務與特色",
+visitEyebrow: "營業時間與地址",
+trustEyebrow: "已核實 Google 信任證明",
+hoursHeading: "營業時間",
+locationHeading: "地址與數碼聯絡",
+verifiedBadge: "已核實公開資料",
+sampleBadge: "[範例 — 待店主確認]",
+directionsBtn: "獲取路線",
+callBtn: "致電",
+copyContactBtn: "複製聯絡",
+qrTitle: "可選櫃檯 QR 立牌",
+qrDesc: "放於結帳處讓客人掃碼開啟手機頁面或留下真實 Google 評價——僅作信任證明。",
+footerNote: "非官方概念稿，與店家無關。統一收費 CA$99（1 頁 + 1 次修改；自訂網域另計並登記於店主名下；確認滿意後、上線前付款）。未核實項目已標明 [範例 — 待店主確認]。",
+footerTag: "示範草稿由 ProofPack Local 製作 · 列治文 BC",
+copiedToast: "已複製：",
+reviewsChecked: "Google 地圖 · 2026年12月31日核實",
+langNoteLabel: "公開語言標記：",
+digitalContactLabel: "已核實數碼聯絡："
+}
+};
+const SHOPS = {
+gardencity: {
+id: "gardencity",
+defaultLang: "en",
+langTag: "English (Google Maps listing & @gardencitykosher)",
+digitalContact: "gcbakery360@gmail.com",
+digitalLabel: { en: "Email Shop", zh: "電郵餅店" },
+digitalUrl: "mailto:gcbakery360@gmail.com",
+name: { en: "Garden City Bakery", zh: "Garden City Bakery" },
+category: { en: "Bakery · Garden City Shopping Centre", zh: "麵包餅店 · Garden City 商場" },
+heroHeadline: {
+en: "Pareve, Pas Yisroel bakery on Blundell Rd.",
+zh: "Blundell Rd Pareve・Pas Yisroel 烘焙餅店。"
+},
+heroSub: {
+en: "No owned website — show verified weekly baking hours, email, phone, and directions cleanly on mobile.",
+zh: "暫無自家網站——於手機清晰展示每週營業時間、電郵、電話與路線。"
+},
+ratingText: { en: "3.8 / 5 (104 Google reviews)", zh: "3.8 / 5（104 個 Google 評價）" },
+phone: "(604) 244-7888",
+telHref: "tel:+16042447888",
+address: "9100 Blundell Rd #360, Richmond, BC V6Y 3X9",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x54860aada4fb25ef:0xf65cee2745a05a3d?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+hours: [
+{ day: { en: "Mon, Sat", zh: "星期一、六" }, time: { en: "Closed", zh: "休息" } },
+{ day: { en: "Tue – Thu", zh: "星期二至四" }, time: { en: "9:00 AM – 6:00 PM", zh: "9:00 AM – 6:00 PM" } },
+{ day: { en: "Friday", zh: "星期五" }, time: { en: "7:00 AM – 3:00 PM", zh: "7:00 AM – 3:00 PM" } },
+{ day: { en: "Sunday", zh: "星期日" }, time: { en: "9:00 AM – 3:00 PM", zh: "9:00 AM – 3:00 PM" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><path d="M22 54c0-13 11-22 26-22s26 9 26 22v8a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6v-8Z" fill="#FAF7F2"/><path d="M36 42l4 10M48 39l3 13M60 42l2 10" stroke="#C07A2C" stroke-width="4" stroke-linecap="round"/></svg>`,
+visualCaption: { en: "Draft Layout · Local Bakery", zh: "草稿版面 · 本地麵包店" },
+servicesNote: {
+en: "Items reflect public Google review mentions — confirm current menu & prices with owner.",
+zh: "以下項目源自公開評價提及——最新款式與收費待店主確認。"
+},
+services: [
+{ title: { en: "Pandesal, Eggbread & Cinnamon Buns", zh: "Pandesal、蛋包與肉桂卷" }, desc: { en: "Mentioned in public reviews. Prices to confirm with owner.", zh: "公開評價提及。價錢待店主確認。" }, verified: false },
+{ title: { en: "Jelly Donuts & Daily Loaves", zh: "果醬冬甩及每日鮮焗麵包" }, desc: { en: "Mentioned in public reviews. Confirm daily schedule & prices.", zh: "公開評價提及。每日出爐時間與收費待確認。" }, verified: false },
+{ title: { en: "Verified Hours & Email", zh: "已核實時間與電郵" }, desc: { en: "Pareve, Pas Yisroel (Kosher Check & Chabad Lubavitch of BC listed) · Closed Mon & Sat · gcbakery360@gmail.com (JobSpider public listing).", zh: "Pareve・Pas Yisroel（Kosher Check 及 Chabad BC 公開名錄）· 週一及六休息 · gcbakery360@gmail.com（JobSpider 公開招聘資料）。" }, verified: true }
+],
+trustSummary: {
+en: "3.8 stars across 104 Google reviews (verified Dec 31, 2026; +1 vs Dec 19). Newer 4–8 mo reviews mention closing-time friction — clear posted hours help immediately.",
+zh: "Google 顯示 3.8 星（104 個評價，較 12月19日 +1）。近期評價提及收店時間誤會——清晰時間表有即時幫助。"
+}
+},
+casestudy: {
+id: "casestudy",
+defaultLang: "en",
+langTag: "unknown (English Google Maps listing; no website)",
+digitalContact: "@casestudycafe604",
+digitalLabel: { en: "IG @casestudycafe604", zh: "IG @casestudycafe604" },
+digitalUrl: "https://www.instagram.com/casestudycafe604/",
+name: { en: "Casestudy Cafe", zh: "Casestudy Cafe" },
+category: { en: "Neighborhood Cafe · Broadmoor", zh: "社區咖啡店 · Broadmoor" },
+heroHeadline: {
+en: "Spacious coffee & matcha study cafe in Broadmoor.",
+zh: "Broadmoor 寬敞舒適嘅咖啡與抹茶溫書小店。"
+},
+heroSub: {
+en: "No owned website or public phone — link IG @casestudycafe604, hours, Wi-Fi note, and directions in one mobile page.",
+zh: "暫無自家網站或電話——一頁整合 IG @casestudycafe604、營業時間與導航。"
+},
+ratingText: { en: "4.6 / 5 (32 Google reviews)", zh: "4.6 / 5（32 個 Google 評價）" },
+phone: "",
+telHref: "",
+address: "10151 Number 3 Rd #108, Richmond, BC V7A 4R6",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x5485e149b0174eb7:0x1368be3025bc03af?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+hours: [
+{ day: { en: "Mon – Fri", zh: "星期一至五" }, time: { en: "8:00 AM – 7:00 PM", zh: "8:00 AM – 7:00 PM" } },
+{ day: { en: "Sat – Sun", zh: "星期六、日" }, time: { en: "9:00 AM – 7:00 PM", zh: "9:00 AM – 7:00 PM" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><path d="M30 42h30v20a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12V42Z" fill="#FAF7F2"/><path d="M60 46h6a7 7 0 0 1 0 14h-6" stroke="#FAF7F2" stroke-width="5"/><path d="M40 28c0-4 4-6 4-10M52 28c0-4 4-6 4-10" stroke="#E8C39E" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+visualCaption: { en: "Draft Layout · Cafe & Study", zh: "草稿版面 · 咖啡與溫書" },
+servicesNote: {
+en: "Brewed coffee ($3.65) noted by Noms Magazine (Nov 2026); other prices marked [Sample — confirm with owner].",
+zh: "Noms Magazine（2026年11月）提及手沖/美式咖啡 $3.65；其他價格待店主確認。"
+},
+services: [
+{ title: { en: "Coffee & Matcha Yuzu Tonic", zh: "咖啡與抹茶柚子特飲" }, desc: { en: "Small brewed coffee $3.65 (public press); full menu prices to confirm with owner.", zh: "小杯咖啡 $3.65（公開報導）；完整價目待店主確認。" }, verified: false },
+{ title: { en: "Croissants & Cruffins", zh: "牛角包與 Cruffins" }, desc: { en: "Lemon, pistachio & matcha cruffins noted in press. Prices to confirm.", zh: "報導提及檸檬、開心果及抹茶口味。價格待確認。" }, verified: false },
+{ title: { en: "Public IG & Study Hours", zh: "公開 IG 與營業時間" }, desc: { en: "IG @casestudycafe604 (Vancouver Foodster Dec 23, 2026) · Mon–Fri 8–7, Sat–Sun 9–7.", zh: "IG @casestudycafe604 · 週一至五 8–7、六日 9–7。" }, verified: true }
+],
+trustSummary: {
+en: "4.6 stars across 32 Google reviews (verified Dec 31, 2026; +3 vs Dec 19, latest 1 wk ago). Praised for bright laptop-friendly space, coffee, and Shizuoka matcha.",
+zh: "Google 顯示 4.6 星（32 個評價，較 12月19日 +3，最新 1 週前）。客人讚揚空間寬敞適合溫書及咖啡抹茶出色。"
+}
+},
+pocorit: {
+id: "pocorit",
+defaultLang: "en",
+langTag: "English (Google Maps listing & pocoritcafe.ca)",
+digitalContact: "@cafepocorit",
+digitalLabel: { en: "IG @cafepocorit", zh: "IG @cafepocorit" },
+digitalUrl: "https://www.instagram.com/cafepocorit/",
+name: { en: "Poco Rit Café", zh: "Poco Rit Café" },
+category: { en: "Specialty Café & Bakery · No. 3 Rd", zh: "精品咖啡與烘焙 · 三號路" },
+heroHeadline: {
+en: "Specialty lattes, salt buns & brunch near No. 3 Rd.",
+zh: "三號路精品咖啡、鹽包與早午餐。"
+},
+heroSub: {
+en: "Redesign / mobile refresh pitch (existing Square site: pocoritcafe.ca). Verified IG: @cafepocorit (Croissant Crawl).",
+zh: "網頁重設計／手機版優化提案（已有 Square 網站：pocoritcafe.ca）。已核實 IG：@cafepocorit。"
+},
+ratingText: { en: "4.1 / 5 (126 Google reviews)", zh: "4.1 / 5（126 個 Google 評價）" },
+phone: "(604) 723-9366",
+telHref: "tel:+16047239366",
+address: "3328 Number 3 Rd #115, Richmond, BC V6X 0X1",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x54867529d63f0d49:0xe9bb707b144bdc34?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+hours: [
+{ day: { en: "Mon – Thu, Sun", zh: "星期一至四、日" }, time: { en: "9:00 AM – 5:00 PM", zh: "9:00 AM – 5:00 PM" } },
+{ day: { en: "Fri – Sat", zh: "星期五、六" }, time: { en: "9:00 AM – 10:00 PM", zh: "9:00 AM – 10:00 PM" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><ellipse cx="48" cy="56" rx="24" ry="14" fill="#FAF7F2"/><path d="M36 42c4-8 20-8 24 0" stroke="#E2B98A" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="56" r="5" fill="#4E4238"/></svg>`,
+visualCaption: { en: "Draft Layout · Café & Brunch", zh: "草稿版面 · 咖啡與早午餐" },
+servicesNote: {
+en: "Signature items from recent Google reviews — confirm exact menu prices with owner.",
+zh: "源自近期公開評價——實際價目待店主確認。"
+},
+services: [
+{ title: { en: "Cloud Matcha & Pistachio Vienna", zh: "雲朵抹茶與開心果維也納咖啡" }, desc: { en: "Top-praised drinks in recent Google reviews. Prices to confirm.", zh: "近期評價大推飲品。價錢待確認。" }, verified: false },
+{ title: { en: "Salt Buns & Avocado Toast", zh: "海鹽麵包與牛油果多士" }, desc: { en: "Mentioned in public reviews. Confirm brunch hours & prices.", zh: "公開評價提及。早午餐時間與收費待確認。" }, verified: false },
+{ title: { en: "IG, Phone & Late Fri–Sat Hours", zh: "已核實 IG、電話與週末晚市" }, desc: { en: "IG @cafepocorit · Fri–Sat open until 10 PM · note existing site pocoritcafe.ca.", zh: "IG @cafepocorit · 週五六開至 10 PM · 已有網站 pocoritcafe.ca。" }, verified: true }
+],
+trustSummary: {
+en: "4.1 stars across 126 Google reviews (checked Dec 31, 2026; latest 1 wk ago). Warm natural light, friendly baristas, and standout specialty coffee.",
+zh: "Google 顯示 4.1 星（126 個評價，最新 1 週前）。採光舒適、拉花及特飲備受好評。"
+}
+},
+cameohome: {
+id: "cameohome",
+defaultLang: "en",
+langTag: "both (EN + Mandarin & Cantonese per cameohome.ca)",
+digitalContact: "cameohomeca@gmail.com",
+digitalLabel: { en: "Email Studio", zh: "電郵工作室" },
+digitalUrl: "mailto:cameohomeca@gmail.com",
+name: { en: "CameoHome LTD", zh: "CameoHome 陶藝工作室" },
+category: { en: "Ceramics Studio & Handmade Gifts · No. 5 Rd", zh: "陶藝體驗與手作禮品 · 五號路" },
+heroHeadline: {
+en: "Make handmade ceramics with our Richmond kiln & studio.",
+zh: "列治文自家窯爐陶藝體驗與手作禮品。"
+},
+heroSub: {
+en: "Redesign / bilingual mobile refresh pitch (existing site: cameohome.ca). Flat CA$99 concept.",
+zh: "雙語手機網頁重設計提案（已有網站：cameohome.ca）。統一收費 CA$99 概念稿。"
+},
+ratingText: { en: "5.0 / 5 (23 Google reviews)", zh: "5.0 / 5（23 個 Google 評價）" },
+phone: "(672) 514-4494",
+telHref: "tel:+16725144494",
+address: "2268 No 5 Rd #210, Richmond, BC V6X 2T1",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x548675b4592c4643:0x7af7fd38269a3207?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+hours: [
+{ day: { en: "Mon, Wed–Thu", zh: "星期一、三至四" }, time: { en: "1:00 PM – 6:00 PM", zh: "1:00 PM – 6:00 PM" } },
+{ day: { en: "Tuesday", zh: "星期二" }, time: { en: "Closed", zh: "休息" } },
+{ day: { en: "Fri & Sun", zh: "星期五及日" }, time: { en: "1:00 PM – 5:00 PM", zh: "1:00 PM – 5:00 PM" } },
+{ day: { en: "Saturday", zh: "星期六" }, time: { en: "1:00 PM – 5:00 PM [Confirm — Maps typo shows 1AM]", zh: "1:00 PM – 5:00 PM [待確認 — 地圖誤標 1AM]" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><path d="M32 66h32l-4-28H36l-4 28Z" fill="#FAF7F2"/><path d="M36 34h24v6H36z" fill="#C07A2C"/></svg>`,
+visualCaption: { en: "Unofficial Concept · Ceramics Studio", zh: "非官方概念稿 · 陶藝工作室" },
+servicesNote: {
+en: "Offerings reflect public cameohome.ca & Google Maps details — prices [Sample — confirm with owner].",
+zh: "服務源自公開網站及 Google 地圖——收費為 [範例 — 待店主確認]。"
+},
+services: [
+{ title: { en: "DIY Ceramics & Gift Workshops", zh: "手作陶藝與禮品體驗" }, desc: { en: "In-studio kiln & ceramic decoration workshops. Prices [Sample — confirm with owner].", zh: "自家窯爐及手作陶藝工作坊。價錢 [範例 — 待店主確認]。" }, verified: false },
+{ title: { en: "Handmade Ceramic Decor", zh: "手作陶瓷家居飾品" }, desc: { en: "Mugs, ornaments & anniversary gifts. Stock/prices to confirm with owner.", zh: "馬克杯、擺設及紀念禮物。款式價錢待店主確認。" }, verified: false },
+{ title: { en: "Trilingual Support & Contact", zh: "三語服務與聯絡" }, desc: { en: "English, Mandarin & Cantonese · cameohomeca@gmail.com · Redbook/LINE: cameohome.", zh: "支援英、國、粵語 · cameohomeca@gmail.com · 小紅書/LINE：cameohome。" }, verified: true }
+],
+trustSummary: {
+en: "5.0 stars across 23 Google reviews (checked Dec 31, 2026). Reviewers praise friendly staff and making handmade gifts; GBP Saturday typo (1AM–5PM) is an easy quick fix.",
+zh: "Google 顯示 5.0 星（23 個評價，2026年12月31日核實）。評價讚賞服務親切；週六時間地圖誤標 1AM–5PM，可順帶修正。"
+}
+},
+bestofbritish: {
+id: "bestofbritish",
+defaultLang: "en",
+langTag: "English (Google Maps & stevestonsbestofbritish.ca)",
+digitalContact: "stevestonsbestofbritish@gmail.com",
+digitalLabel: { en: "Email Shop", zh: "電郵小店" },
+digitalUrl: "mailto:stevestonsbestofbritish@gmail.com",
+name: { en: "Steveston’s Best of British", zh: "Steveston’s Best of British" },
+category: { en: "British Food & Deli Shop · Steveston Village", zh: "英式食品與熟食店 · Steveston" },
+heroHeadline: {
+en: "Classic British pies, sweets & pantry imports in Steveston.",
+zh: "Steveston 經典英式肉批、糖果與進口雜貨。"
+},
+heroSub: {
+en: "Redesign / mobile refresh pitch (existing site: stevestonsbestofbritish.ca). Flat CA$99 concept.",
+zh: "手機網頁重設計提案（已有網站：stevestonsbestofbritish.ca）。統一收費 CA$99 概念稿。"
+},
+ratingText: { en: "4.6 / 5 (130 Google reviews)", zh: "4.6 / 5（130 個 Google 評價）" },
+phone: "(604) 370-3375",
+telHref: "tel:+16043703375",
+address: "12031 First Ave #110, Richmond, BC V7E 3M1",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x5485e1fc35a9358f:0xdc1bd8976d9e13b8?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+hours: [
+{ day: { en: "Mon – Sat", zh: "星期一至六" }, time: { en: "10:00 AM – 5:30 PM", zh: "10:00 AM – 5:30 PM" } },
+{ day: { en: "Sunday", zh: "星期日" }, time: { en: "11:00 AM – 5:00 PM", zh: "11:00 AM – 5:00 PM" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><rect x="24" y="34" width="48" height="30" rx="6" fill="#FAF7F2"/><path d="M24 49h48M48 34v30" stroke="#9B2D30" stroke-width="6"/></svg>`,
+visualCaption: { en: "Unofficial Concept · Steveston Deli", zh: "非官方概念稿 · 英式食品店" },
+servicesNote: {
+en: "Items reflect public Google review mentions — confirm stock & prices [Sample — confirm with owner].",
+zh: "項目源自公開評價提及——現貨及收費 [範例 — 待店主確認]。"
+},
+services: [
+{ title: { en: "Frozen British Pies & Deli", zh: "冷凍英式肉批與熟食" }, desc: { en: "Beef pies, raspberry rhubarb pies & sausages mentioned in reviews. Prices to confirm.", zh: "評價提及牛肉批、莓果批及香腸。收費待店主確認。" }, verified: false },
+{ title: { en: "Imported Sweets & Crisps", zh: "進口糖果、餅乾與薯片" }, desc: { en: "Cadbury, biscuits, mints & British snacks. Stock/prices [Sample — confirm with owner].", zh: "Cadbury 朱古力及英式零食。存貨價錢待確認。" }, verified: false },
+{ title: { en: "Verified Hours & Email", zh: "已核實時間與電郵" }, desc: { en: "Open 7 days · stevestonsbestofbritish@gmail.com (stevestonsbestofbritish.ca).", zh: "一週七天營業 · stevestonsbestofbritish@gmail.com。" }, verified: true }
+],
+trustSummary: {
+en: "4.6 stars across 130 Google reviews (latest visible 11 months ago — stale-review opportunity). Single-location independent Steveston shop.",
+zh: "Google 顯示 4.6 星（130 個評價，最新可見於 11 個月前）。Steveston 獨立單店。"
+}
+},
+stevestonbakery: {
+id: "stevestonbakery",
+defaultLang: "en",
+langTag: "English (Google Maps & stevestonbakery.com)",
+digitalContact: "@stevestonbakery",
+digitalLabel: { en: "IG @stevestonbakery", zh: "IG @stevestonbakery" },
+digitalUrl: "https://www.instagram.com/stevestonbakery/",
+name: { en: "Steveston Bakery & Café", zh: "Steveston Bakery & Café" },
+category: { en: "Bakery & Café · Steveston (Est. 1989)", zh: "烘焙與咖啡 · Steveston（1989年創立）" },
+heroHeadline: {
+en: "Family-run bakery & celebration cakes since 1989.",
+zh: "1989年起紮根 Steveston 嘅家庭式餅店與咖啡室。"
+},
+heroSub: {
+en: "Redesign / mobile refresh pitch (existing site: stevestonbakery.com) — pitch a crisp bilingual mobile highlights page, QR review card, or short cake-order reel.",
+zh: "手機網頁重設計提案（已有網站：stevestonbakery.com）——建議雙語手機主打頁、QR 評價立牌或短片。"
+},
+ratingText: { en: "4.3 / 5 (440 Google reviews)", zh: "4.3 / 5（440 個 Google 評價）" },
+phone: "(604) 271-3656",
+telHref: "tel:+16042713656",
+address: "12231 No 1 Rd, Richmond, BC V7E 1T6",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x5485e1d848ccb06d:0xb4c36c00dcff8f17?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+hours: [
+{ day: { en: "Mon – Sun", zh: "星期一至日" }, time: { en: "7:30 AM – 6:00 PM", zh: "7:30 AM – 6:00 PM" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><path d="M24 56h48v10a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V56Z" fill="#FAF7F2"/><path d="M28 56c0-10 9-16 20-16s20 6 20 16" stroke="#C47D2A" stroke-width="5"/><circle cx="48" cy="34" r="5" fill="#C47D2A"/></svg>`,
+visualCaption: { en: "Draft Layout · Est. 1989 Bakery", zh: "草稿版面 · 1989老字號餅店" },
+servicesNote: {
+en: "Signature items from public website & Google reviews — confirm current cake & brunch prices with owner.",
+zh: "源自公開網站及評價——實際蛋糕及餐點價格待店主確認。"
+},
+services: [
+{ title: { en: "Pre-Order Celebration Cakes", zh: "節日與生日預訂蛋糕" }, desc: { en: "Tiramisu, chocolate ganache, diplomat & St. Honore cakes listed online. Prices to confirm.", zh: "網站列出 Tiramisu、朱古力等款式。價錢待確認。" }, verified: false },
+{ title: { en: "Apple Tarts, Soups & All-Day Brunch", zh: "蘋果撻、每日例湯與全日早午餐" }, desc: { en: "Praises for apple tart & gluten-free soups in public reviews. Prices to confirm.", zh: "評價大讚蘋果撻及無麩質湯。價錢待確認。" }, verified: false },
+{ title: { en: "Verified IG, Phone & Daily Hours", zh: "已核實 IG、電話與每日營業" }, desc: { en: "IG @stevestonbakery · Open daily 7:30 AM–6:00 PM · existing site stevestonbakery.com.", zh: "IG @stevestonbakery · 每日 7:30 AM–6:00 PM · 手機網頁重設計提案（已有網站：stevestonbakery.com）。" }, verified: true }
+],
+trustSummary: {
+en: "4.3 stars across 440 Google reviews (checked Dec 31, 2026; latest 2 mo ago). Beloved Steveston neighbourhood staple praised for fresh baking and warm service.",
+zh: "Google 顯示 4.3 星（440 個評價，最新 2 個月前）。Steveston 社區老字號，新鮮烘焙與親切服務大獲好評。"
+}
+}
+};
+let state = { shopId: "gardencity", lang: SHOPS["gardencity"].defaultLang };
+const toastEl = document.getElementById("toast");
+let toastTimer = null;
+function showToast(msg) {
+toastEl.textContent = msg;
+toastEl.classList.add("show");
+if (toastTimer) clearTimeout(toastTimer);
+toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+}
+function render() {
+const shop = SHOPS[state.shopId];
+const t = UI[state.lang];
+const l = state.lang;
+document.body.setAttribute("data-shop", shop.id);
+document.documentElement.lang = l === "zh" ? "zh-Hant" : "en";
+document.getElementById("hubTitle").textContent = t.hubTitle;
+document.getElementById("previewRibbon").textContent = t.ribbon;
+document.getElementById("langEn").classList.toggle("active", l === "en");
+document.getElementById("langZh").classList.toggle("active", l === "zh");
+document.querySelectorAll(".shop-tab").forEach((b) => {
+b.classList.toggle("active", b.getAttribute("data-shop-tab") === shop.id);
+});
+const hoursHtml = shop.hours
+.map((h) => `<div class="info-row"><span class="info-label">${h.day[l]}</span><span class="info-val">${h.time[l]}</span></div>`)
+.join("");
+const servicesHtml = shop.services
+.map((s) => `
+<article class="card">
+<div class="service-row">
+<div class="service-name">${s.title[l]}</div>
+<span class="${s.verified ? "verified-pill" : "sample-pill"}">${s.verified ? t.verifiedBadge : t.sampleBadge}</span>
+</div>
+<p class="service-desc">${s.desc[l]}</p>
+</article>`)
+.join("");
+const callHeroBtn = shop.phone
+? `<a class="btn btn-light" href="${shop.telHref}">${t.callBtn} ${shop.phone}</a>`
+: `<button type="button" class="btn btn-light" id="copyDigitalHeroBtn">${t.copyContactBtn}</button>`;
+document.getElementById("shopRoot").innerHTML = `
+<section class="hero-card">
+<div class="hero-content">
+<div class="badge">${shop.category[l]}</div>
+<h1>${shop.name[l]}</h1>
+<p class="hero-sub">${shop.heroHeadline[l]} ${shop.heroSub[l]}</p>
+<div class="rating-strip">
+<span class="stars">★</span>
+<span>${shop.ratingText[l]}</span>
+<span style="opacity:0.75;font-weight:400;">· ${t.reviewsChecked}</span>
+</div>
+<div class="cta-row">
+<a class="btn btn-primary" href="${shop.digitalUrl}" target="_blank" rel="noopener noreferrer">${shop.digitalLabel[l]}</a>
+${callHeroBtn}
+<a class="btn btn-light" href="${shop.mapUrl}" target="_blank" rel="noopener noreferrer">${t.directionsBtn}</a>
+</div>
+</div>
+<div class="hero-visual">
+${shop.icon}
+<span>${shop.visualCaption[l]}</span>
+</div>
+</section>
+<section class="section">
+<div class="section-head">
+<span class="eyebrow">${t.servicesEyebrow}</span>
+<h2>${shop.name[l]}</h2>
+<p class="section-sub">${shop.servicesNote[l]}</p>
+</div>
+<div class="cards-grid">${servicesHtml}</div>
+</section>
+<section class="section">
+<div class="section-head">
+<span class="eyebrow">${t.visitEyebrow}</span>
+<h2>${t.locationHeading}</h2>
+</div>
+<div class="info-grid">
+<div class="card">
+<div class="service-row">
+<div class="service-name">${t.hoursHeading}</div>
+<span class="verified-pill">${t.verifiedBadge}</span>
+</div>
+${hoursHtml}
+</div>
+<div class="card">
+<div class="service-row">
+<div class="service-name">${t.locationHeading}</div>
+<span class="verified-pill">${t.verifiedBadge}</span>
+</div>
+<div class="addr-box">
+<strong>${shop.name[l]}</strong>
+<div>${shop.address}</div>
+<div style="font-size:12px;font-weight:700;margin-top:6px;">${t.digitalContactLabel} ${shop.digitalContact}</div>
+<div style="font-size:11px;color:var(--ink-muted);margin-top:3px;">${t.langNoteLabel} ${shop.langTag}</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;flex-direction:column;">
+<button type="button" class="btn btn-outline" style="width:100%;" id="copyContactBtn">${t.copyContactBtn}: ${shop.digitalContact}</button>
+<a class="btn btn-accent" style="width:100%;" href="${shop.mapUrl}" target="_blank" rel="noopener noreferrer">${t.directionsBtn}</a>
+</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="section-head">
+<span class="eyebrow">${t.trustEyebrow}</span>
+<h2>Google Reviews &amp; Counter QR</h2>
+</div>
+<div class="trust-grid">
+<div class="card">
+<div class="service-row">
+<div class="service-name"><span class="stars" style="color:#c98a22;">★</span> ${shop.ratingText[l]}</div>
+<span class="verified-pill">${t.reviewsChecked}</span>
+</div>
+<p class="service-desc" style="color:var(--ink);font-size:14px;">${shop.trustSummary[l]}</p>
+</div>
+<aside class="qr-box">
+<div class="qr-graphic" aria-hidden="true">
+<svg width="60" height="60" viewBox="0 0 64 64">
+<rect width="64" height="64" fill="#fff"/>
+<rect x="4" y="4" width="18" height="18" fill="#1b1917"/><rect x="7" y="7" width="12" height="12" fill="#fff"/><rect x="10" y="10" width="6" height="6" fill="#1b1917"/>
+<rect x="42" y="4" width="18" height="18" fill="#1b1917"/><rect x="45" y="7" width="12" height="12" fill="#fff"/><rect x="48" y="10" width="6" height="6" fill="#1b1917"/>
+<rect x="4" y="42" width="18" height="18" fill="#1b1917"/><rect x="7" y="45" width="12" height="12" fill="#fff"/><rect x="10" y="48" width="6" height="6" fill="#1b1917"/>
+<rect x="26" y="26" width="12" height="12" fill="#2c4a3e"/><rect x="29" y="29" width="6" height="6" fill="#fff"/>
+<rect x="44" y="28" width="6" height="5" fill="#1b1917"/><rect x="54" y="28" width="6" height="8" fill="#1b1917"/>
+<rect x="28" y="44" width="6" height="6" fill="#1b1917"/><rect x="44" y="48" width="12" height="8" fill="#1b1917"/>
+</svg>
+<span>SAMPLE QR</span>
+</div>
+<div class="qr-copy">
+<h3>${t.qrTitle}</h3>
+<p>${t.qrDesc}</p>
+</div>
+</aside>
+</div>
+</section>
+<footer class="shop-footer">
+<p>${t.footerNote}</p>
+<span class="proofpack-chip">${t.footerTag}</span>
+</footer>
+`;
+function copyContact() {
+const val = shop.digitalContact;
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(val).catch(() => {});
+} else {
+const ta = document.createElement("textarea");
+ta.value = val;
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy"); } catch (e) {}
+document.body.removeChild(ta);
+}
+showToast(t.copiedToast + " " + val);
+}
+const copyBtn = document.getElementById("copyContactBtn");
+if (copyBtn) copyBtn.addEventListener("click", copyContact);
+const copyHeroBtn = document.getElementById("copyDigitalHeroBtn");
+if (copyHeroBtn) copyHeroBtn.addEventListener("click", copyContact);
+}
+document.querySelectorAll(".shop-tab").forEach((btn) => {
+btn.addEventListener("click", () => {
+state.shopId = btn.getAttribute("data-shop-tab");
+state.lang = SHOPS[state.shopId].defaultLang;
+render();
+window.scrollTo({ top: 0, behavior: "smooth" });
+});
+});
+document.getElementById("langEn").addEventListener("click", () => { state.lang = "en"; render(); });
+document.getElementById("langZh").addEventListener("click", () => { state.lang = "zh"; render(); });
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Richmond Shops 22–27 Preview Hub (Digital-Verified) — ProofPack Local</title>
+<style>
+:root {
+--bg: #f6f4f0;
+--surface: #ffffff;
+--surface-alt: #f0ece5;
+--ink: #1e1b18;
+--ink-muted: #625b54;
+--border: #e3dcd2;
+--radius: 16px;
+--radius-sm: 10px;
+--shadow: 0 8px 28px rgba(30, 27, 24, 0.08);
+--shadow-sm: 0 2px 10px rgba(30, 27, 24, 0.04);
+--accent: #2c4a3e;
+--accent-dark: #1d322a;
+--accent-soft: #e6efe9;
+--highlight: #b4692c;
+--highlight-soft: #faede1;
+}
+body[data-shop="fluffle"] { --accent: #5c4352; --accent-dark: #3b2a34; --accent-soft: #f5edf2; --highlight: #c46d4c; --highlight-soft: #faede8; }
+body[data-shop="yindessert"] { --accent: #3d473d; --accent-dark: #262e26; --accent-soft: #ecf0ec; --highlight: #b08a42; --highlight-soft: #faf3e4; }
+body[data-shop="focuspilates"] { --accent: #2c4c57; --accent-dark: #1a3138; --accent-soft: #e7f0f3; --highlight: #bf7343; --highlight-soft: #faeede; }
+body[data-shop="winniesewing"] { --accent: #7a4242; --accent-dark: #522929; --accent-soft: #f7ebeb; --highlight: #c48731; --highlight-soft: #fbf2e3; }
+body[data-shop="villagebikes"] { --accent: #26483b; --accent-dark: #172e25; --accent-soft: #e6efe9; --highlight: #c25b2d; --highlight-soft: #faebe4; }
+body[data-shop="stevestontattoo"] { --accent: #2b2d34; --accent-dark: #191a1f; --accent-soft: #eceef2; --highlight: #b54132; --highlight-soft: #f9eae8; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+background: var(--bg);
+color: var(--ink);
+line-height: 1.55;
+overflow-x: hidden;
+padding-bottom: 36px;
+}
+.hub-bar {
+background: #141210;
+color: #f4efe8;
+padding: 10px 12px;
+position: sticky;
+top: 0;
+z-index: 50;
+border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.hub-inner { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.hub-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hub-title {
+font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+text-transform: uppercase; color: #d6cdc2;
+white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lang-toggle { display: inline-flex; background: rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 2px; flex-shrink: 0; }
+.lang-btn {
+border: none; background: transparent; color: #cfc6bb;
+font-size: 11px; font-weight: 700; padding: 4px 10px;
+border-radius: 999px; cursor: pointer; font-family: inherit;
+}
+.lang-btn.active { background: #fff; color: #141210; }
+.shop-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.shop-tabs::-webkit-scrollbar { display: none; }
+.shop-tab {
+border: 1px solid rgba(255, 255, 255, 0.18);
+background: rgba(255, 255, 255, 0.06);
+color: #e6dfd6; font-size: 12px; font-weight: 600;
+padding: 7px 11px; border-radius: 9px; cursor: pointer;
+font-family: inherit; white-space: nowrap; flex-shrink: 0;
+}
+.shop-tab.active { background: #fff; color: #141210; border-color: #fff; font-weight: 800; }
+.preview-ribbon {
+background: #b03a2e; color: #fff; font-size: 12px;
+font-weight: 700; text-align: center; padding: 8px 14px; letter-spacing: 0.02em;
+}
+.container { max-width: 980px; margin: 0 auto; padding: 18px 14px 28px; }
+.hero-card {
+background: linear-gradient(145deg, var(--accent) 0%, var(--accent-dark) 100%);
+color: #faf7f2; border-radius: 22px; padding: 24px 20px;
+box-shadow: var(--shadow); display: grid; gap: 18px;
+position: relative; overflow: hidden;
+}
+.hero-card::after {
+content: ""; position: absolute; inset: 0;
+background: radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.14), transparent 52%);
+pointer-events: none;
+}
+.hero-content { position: relative; z-index: 1; }
+.badge {
+display: inline-flex; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.25);
+color: #fff; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+.hero-card h1 { font-size: clamp(24px, 5.8vw, 36px); line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 10px; font-weight: 800; }
+.hero-sub { font-size: 14px; color: rgba(250, 247, 242, 0.92); max-width: 580px; margin-bottom: 16px; }
+.rating-strip {
+display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px;
+background: rgba(0, 0, 0, 0.22); padding: 7px 12px; border-radius: 10px;
+font-size: 13px; font-weight: 600; margin-bottom: 16px;
+}
+.stars { color: #f6c453; letter-spacing: 0.06em; }
+.cta-row { display: grid; grid-template-columns: 1fr; gap: 9px; }
+.btn {
+display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+min-height: 45px; padding: 10px 15px; border-radius: 12px;
+font-size: 14px; font-weight: 700; text-decoration: none;
+border: 1px solid transparent; cursor: pointer; font-family: inherit;
+}
+.btn-primary { background: var(--highlight); color: #fff; }
+.btn-light { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: rgba(255, 255, 255, 0.32); }
+.btn-outline { background: var(--surface); color: var(--accent); border-color: var(--accent); }
+.btn-accent { background: var(--accent); color: #fff; }
+.hero-visual {
+position: relative; z-index: 1; background: rgba(255, 255, 255, 0.08);
+border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 16px;
+padding: 16px; display: flex; flex-direction: column;
+align-items: center; justify-content: center; text-align: center; gap: 8px;
+}
+.hero-visual span { font-size: 11px; color: rgba(250, 247, 242, 0.88); font-weight: 600; }
+.section { margin-top: 24px; }
+.section-head { margin-bottom: 12px; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--highlight); margin-bottom: 3px; display: block; }
+.section-head h2 { font-size: 20px; line-height: 1.25; }
+.section-sub { font-size: 13px; color: var(--ink-muted); margin-top: 3px; }
+.cards-grid, .info-grid, .trust-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-sm); }
+.service-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+.service-name { font-size: 15px; font-weight: 700; }
+.sample-pill { font-size: 10px; font-weight: 700; background: var(--highlight-soft); color: #7c4b23; padding: 3px 7px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
+.verified-pill { font-size: 10px; font-weight: 700; background: var(--accent-soft); color: var(--accent-dark); padding: 3px 7px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
+.service-desc { font-size: 13px; color: var(--ink-muted); }
+.info-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #efeae2; font-size: 13.5px; }
+.info-row:last-child { border-bottom: none; padding-bottom: 0; }
+.info-label { color: var(--ink-muted); }
+.info-val { font-weight: 700; text-align: right; }
+.addr-box { background: var(--surface-alt); border-radius: var(--radius-sm); padding: 12px; font-size: 14px; margin: 10px 0 12px; }
+.qr-box { background: #1b1917; color: #f6f1ea; border-radius: var(--radius); padding: 16px; display: flex; align-items: center; gap: 14px; }
+.qr-graphic { background: #fff; padding: 7px; border-radius: 10px; flex-shrink: 0; text-align: center; }
+.qr-graphic span { display: block; font-size: 9px; font-weight: 800; color: #1b1917; margin-top: 2px; letter-spacing: 0.08em; }
+.qr-copy h3 { font-size: 15px; margin-bottom: 4px; }
+.qr-copy p { font-size: 12px; color: #d6cdc2; }
+.shop-footer { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 16px; text-align: center; font-size: 12px; color: var(--ink-muted); display: grid; gap: 6px; justify-items: center; }
+.proofpack-chip { display: inline-flex; background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; font-size: 11px; padding: 5px 12px; border-radius: 999px; }
+.toast {
+position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px);
+background: #1b1917; color: #fff; padding: 10px 16px; border-radius: 999px;
+font-size: 13px; font-weight: 600; z-index: 60; opacity: 0; pointer-events: none;
+transition: all 0.2s ease; max-width: 92vw; text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (min-width: 640px) {
+.cta-row { grid-template-columns: repeat(3, auto); justify-content: start; }
+.cards-grid, .info-grid { grid-template-columns: repeat(2, 1fr); }
+.hero-card { grid-template-columns: 1.45fr 0.75fr; align-items: center; padding: 34px 30px; }
+}
+@media (min-width: 820px) {
+.trust-grid { grid-template-columns: 1.3fr 0.9fr; align-items: stretch; }
+}
+</style>
+</head>
+<body data-shop="fluffle">
+<div class="hub-bar">
+<div class="hub-inner">
+<div class="hub-top-row">
+<div class="hub-title" id="hubTitle">Richmond Shops 22–27 Preview Hub — ProofPack Local</div>
+<div class="lang-toggle" role="group" aria-label="Language switch">
+<button type="button" class="lang-btn active" id="langEn">EN</button>
+<button type="button" class="lang-btn" id="langZh">繁體中文</button>
+</div>
+</div>
+<div class="shop-tabs" role="tablist" aria-label="Select Richmond shop">
+<button type="button" class="shop-tab active" data-shop-tab="fluffle">#22 Fluffle Cafe</button>
+<button type="button" class="shop-tab" data-shop-tab="yindessert">#23 Yin Dessert</button>
+<button type="button" class="shop-tab" data-shop-tab="focuspilates">#24 Focus Pilates</button>
+<button type="button" class="shop-tab" data-shop-tab="winniesewing">#25 Winnie Sewing</button>
+<button type="button" class="shop-tab" data-shop-tab="villagebikes">#26 Village Bikes</button>
+<button type="button" class="shop-tab" data-shop-tab="stevestontattoo">#27 Steveston Tattoo</button>
+</div>
+</div>
+</div>
+<div class="preview-ribbon" id="previewRibbon">
+MOCKUP — not affiliated / 模拟图，非官方 · Draft by ProofPack Local
+</div>
+<main class="container" id="shopRoot"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+const UI = {
+en: {
+hubTitle: "Richmond Shops 22–27 Preview Hub (Digital-Verified) — ProofPack Local",
+ribbon: "MOCKUP — not affiliated / 模拟图，非官方 · Draft by ProofPack Local",
+servicesEyebrow: "Services & Highlights",
+visitEyebrow: "Hours & Location",
+trustEyebrow: "Verified Google Trust Proof",
+hoursHeading: "Opening Hours",
+locationHeading: "Location & Digital Contact",
+verifiedBadge: "Verified Public Info",
+sampleBadge: "[Sample — confirm with owner]",
+directionsBtn: "Get Directions",
+callBtn: "Call",
+copyContactBtn: "Copy Contact",
+qrTitle: "Optional Counter QR Card",
+qrDesc: "Links guests at checkout straight to your mobile page or real Google review link — trust proof only, not the whole pitch.",
+footerNote: "MOCKUP — not affiliated. Flat CA$99 (1 page + 1 edit round; custom domain extra in shop's own name; pay after approval, before go-live). Unverified items labeled [Sample — confirm with owner].",
+footerTag: "Draft mockup by ProofPack Local · Richmond, BC",
+copiedToast: "Copied:",
+reviewsChecked: "Google Maps · checked Dec 31, 2026",
+langNoteLabel: "Public language / script:",
+digitalContactLabel: "Verified digital contact:"
+},
+zh: {
+hubTitle: "列治文小店 22–27 號預覽中心（已核實數碼聯絡）— ProofPack Local",
+ribbon: "MOCKUP — not affiliated / 模擬圖，非官方 · ProofPack Local",
+servicesEyebrow: "服務與特色",
+visitEyebrow: "營業時間與地址",
+trustEyebrow: "已核實 Google 信任證明",
+hoursHeading: "營業時間",
+locationHeading: "地址與數碼聯絡",
+verifiedBadge: "已核實公開資料",
+sampleBadge: "[範例 — 待店主確認]",
+directionsBtn: "獲取路線",
+callBtn: "致電",
+copyContactBtn: "複製聯絡",
+qrTitle: "可選櫃檯 QR 立牌",
+qrDesc: "放於結帳處讓客人掃碼開啟手機頁面或留下真實 Google 評價——僅作信任證明。",
+footerNote: "模擬圖，非官方，不代表店家。一口價 CA$99（1 頁 + 1 次修改；自訂網域另計並登記於店主名下；確認滿意後、上線前付款）。未核實項目已標明 [範例 — 待店主確認]。",
+footerTag: "模擬圖由 ProofPack Local 製作 · 列治文 BC",
+copiedToast: "已複製：",
+reviewsChecked: "Google 地圖 · 2026年12月31日核實",
+langNoteLabel: "公開語言／文字：",
+digitalContactLabel: "已核實數碼聯絡："
+}
+};
+const SHOPS = {
+fluffle: {
+id: "fluffle",
+defaultLang: "en",
+langTag: "EN (family-owned Korean dessert cafe; IG @fluffle_cafe)",
+digitalContact: "@fluffle_cafe",
+digitalLabel: { en: "IG @fluffle_cafe", zh: "IG @fluffle_cafe" },
+digitalUrl: "https://www.instagram.com/fluffle_cafe/",
+name: { en: "Fluffle Cafe", zh: "Fluffle Cafe" },
+category: { en: "Korean Bingsu & Croffles · Cambie Rd", zh: "韓式雪花冰與牛角鬆餅 · Cambie Rd" },
+heroHeadline: {
+en: "Family-owned Korean shaved ice & croffles in Richmond.",
+zh: "列治文家庭式韓式雪花冰與牛角鬆餅。"
+},
+heroSub: {
+en: "No owned website — put IG @fluffle_cafe, hours, directions & menu highlights cleanly on mobile.",
+zh: "暫無自家網站——一頁整合 IG @fluffle_cafe、時間與導航。"
+},
+ratingText: { en: "4.8 / 5 (256 Google reviews)", zh: "4.8 / 5（256 個 Google 評價）" },
+phone: "(604) 285-5505",
+telHref: "tel:+16042855505",
+address: "9780 Cambie Rd #130, Richmond, BC V6X 0T3 [Noms lists V6X 1K4]",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x548675006764c0bf:0xd36aa6099d2351b?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+hours: [
+{ day: { en: "Mon – Thu", zh: "星期一至四" }, time: { en: "3:00 PM – 10:00 PM [Confirm vs Noms 11–8:30]", zh: "3:00 PM – 10:00 PM [待確認]" } },
+{ day: { en: "Fri – Sun", zh: "星期五至日" }, time: { en: "12:00 PM – 10:00 PM", zh: "12:00 PM – 10:00 PM" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><path d="M26 52c0-13 10-22 22-22s22 9 22 22H26Z" fill="#FAF7F2"/><path d="M22 52h52l-6 18H28l-6-18Z" fill="#C46D4C"/></svg>`,
+visualCaption: { en: "Mockup · Bingsu & Cafe", zh: "模擬圖 · 韓式甜品店" },
+servicesNote: {
+en: "Items reflect public Google reviews & Vancouver Is Awesome — prices [Sample — confirm with owner].",
+zh: "源自公開評價及報導——價錢 [範例 — 待店主確認]。"
+},
+services: [
+{ title: { en: "Mango & Watermelon Bingsu", zh: "芒果及西瓜雪花冰" }, desc: { en: "Mentioned in reviews. Small/large prices to confirm.", zh: "評價提及。大小份價錢待確認。" }, verified: false },
+{ title: { en: "House Red Bean & Butter Croffles", zh: "自家紅豆牛油牛角鬆餅" }, desc: { en: "Strawberry, banana & red bean croffles noted in press. Prices to confirm.", zh: "報導提及多款口味。價錢待確認。" }, verified: false },
+{ title: { en: "Verified IG & Hours Conflict", zh: "已核實 IG 與時間差異" }, desc: { en: "IG @fluffle_cafe · Maps Mon–Thu 3–10 PM vs Noms 11 AM–8:30 PM.", zh: "IG @fluffle_cafe · 地圖週一至四 3–10 PM，Noms 顯示 11–8:30。" }, verified: true }
+],
+trustSummary: {
+en: "4.8 stars across 256 Google reviews (latest 3 mo ago). Independent family-owned shop run by sisters Jina & Ria Park and mom.",
+zh: "Google 顯示 4.8 星（256 個評價，最新 3 個月前）。Jina 與 Ria Park 姊妹與母親經營之獨立小店。"
+}
+},
+yindessert: {
+id: "yindessert",
+defaultLang: "en",
+langTag: "EN (secretteahouse.ca & @yin.dessert)",
+digitalContact: "@yin.dessert",
+digitalLabel: { en: "IG @yin.dessert", zh: "IG @yin.dessert" },
+digitalUrl: "https://www.instagram.com/yin.dessert/",
+name: { en: "Yin Dessert", zh: "Yin Dessert" },
+category: { en: "Dessert & Tea House · Bridgeport Rd", zh: "甜品與茶室 · Bridgeport Rd" },
+heroHeadline: {
+en: "Quiet dessert & tea pairing experience on Bridgeport Rd.",
+zh: "Bridgeport Rd 精緻甜品與茶藝體驗。"
+},
+heroSub: {
+en: "Redesign / mobile refresh pitch (existing site: secretteahouse.ca). Clear buzzer-entry arrival info on phone.",
+zh: "手機網頁重設計提案（已有網站：secretteahouse.ca）。清晰指引門鈴入場。"
+},
+ratingText: { en: "5.0 / 5 (8 Google reviews)", zh: "5.0 / 5（8 個 Google 評價）" },
+phone: "(236) 833-5766",
+telHref: "tel:+12368335766",
+address: "8477 Bridgeport Rd #535, Richmond, BC V6X 0S8",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x548675d5d7103cbd:0xe9241d288f944ca7?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+hours: [
+{ day: { en: "Monday", zh: "星期一" }, time: { en: "Closed", zh: "休息" } },
+{ day: { en: "Tue – Sun", zh: "星期二至日" }, time: { en: "11:00 AM – 7:00 PM", zh: "11:00 AM – 7:00 PM" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><path d="M28 50h40a16 16 0 0 1-16 16h-8a16 16 0 0 1-16-16Z" fill="#FAF7F2"/><path d="M38 36c0-5 4-7 4-10M54 36c0-5 4-7 4-10" stroke="#B08A42" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+visualCaption: { en: "Mockup · Tea & Desserts", zh: "模擬圖 · 甜品茶室" },
+servicesNote: {
+en: "Offerings reflect public Google reviews — confirm menu & pricing [Sample — confirm with owner].",
+zh: "源自公開評價——餐牌與收費 [範例 — 待店主確認]。"
+},
+services: [
+{ title: { en: "Dessert & Tea Pairing Menu", zh: "甜品配茶嚐味體驗" }, desc: { en: "Tasting sets & private rooms noted in reviews. Prices to confirm.", zh: "評價提及甜品配茶及包廂。價錢待確認。" }, verified: false },
+{ title: { en: "Buzzer-Entry Arrival Note", zh: "門鈴入場清晰指引" }, desc: { en: "Reviewers note suite entry can be tricky — mobile directions solve this.", zh: "評價提及位置較隱蔽——手機指引有助客流。" }, verified: true },
+{ title: { en: "Verified IG & Hours", zh: "已核實 IG 與營業時間" }, desc: { en: "IG @yin.dessert · Tue–Sun 11 AM–7 PM · secretteahouse.ca.", zh: "IG @yin.dessert · 週二至日 11–7。" }, verified: true }
+],
+trustSummary: {
+en: "5.0 stars across 8 Google reviews (<20 priority qualifier; latest visible 1 year ago — stale-review hook).",
+zh: "Google 顯示 5.0 星（8 個評價，少於 20 個優先目標；最新 1 年前）。"
+}
+},
+focuspilates: {
+id: "focuspilates",
+defaultLang: "en",
+langTag: "EN (focuspilates.ca)",
+digitalContact: "focuspilates.ca@gmail.com",
+digitalLabel: { en: "Email Studio", zh: "電郵工作室" },
+digitalUrl: "mailto:focuspilates.ca@gmail.com",
+name: { en: "FOCUS PILATES", zh: "FOCUS PILATES" },
+category: { en: "Reformer Pilates & Barre · Steveston Village", zh: "普拉提與芭蕾塑形 · Steveston" },
+heroHeadline: {
+en: "Small-group Reformer Pilates & Barre in Steveston.",
+zh: "Steveston 小班 Reformer 普拉提與 Barre。"
+},
+heroSub: {
+en: "Mobile refresh pitch (existing site: focuspilates.ca) — Google Maps currently lists NO opening hours.",
+zh: "手機網頁重設計提案（已有網站：focuspilates.ca）——Google 地圖目前未填營業時間。"
+},
+ratingText: { en: "4.6 / 5 (20 Google reviews)", zh: "4.6 / 5（20 個 Google 評價）" },
+phone: "(604) 551-6593",
+telHref: "tel:+16045516593",
+address: "12211 First Ave #330, Richmond, BC V7E 3M3",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x5485e1d88b86b9a7:0xe3eed35d1927cfd7?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+hours: [
+{ day: { en: "Class Schedule", zh: "課堂時間表" }, time: { en: "[Confirm — missing on Google Maps]", zh: "[待確認 — 地圖暫無資料]" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><circle cx="48" cy="34" r="9" fill="#FAF7F2"/><path d="M30 62c0-10 8-16 18-16s18 6 18 16" stroke="#FAF7F2" stroke-width="6" stroke-linecap="round"/></svg>`,
+visualCaption: { en: "Mockup · Pilates Studio", zh: "模擬圖 · 普拉提工作室" },
+servicesNote: {
+en: "Instructors & class styles from focuspilates.ca — prices [Sample — confirm with owner].",
+zh: "源自 focuspilates.ca——收費 [範例 — 待店主確認]。"
+},
+services: [
+{ title: { en: "Reformer & Tower Sessions", zh: "Reformer 及 Tower 課程" }, desc: { en: "Beginner-friendly small group classes. Pack pricing to confirm.", zh: "適合初學者小班教學。收費待確認。" }, verified: false },
+{ title: { en: "Athletic Barre & Suspension", zh: "Barre 及懸吊訓練" }, desc: { en: "Listed on focuspilates.ca/studio. Schedule & prices to confirm.", zh: "見網站介紹。時間表與價錢待確認。" }, verified: false },
+{ title: { en: "Verified Email & GBP Win", zh: "已核實電郵與地圖提示" }, desc: { en: "focuspilates.ca@gmail.com · Add missing hours to Google Maps.", zh: "focuspilates.ca@gmail.com · 可補齊地圖營業時間。" }, verified: true }
+],
+trustSummary: {
+en: "4.6 stars across 20 Google reviews (latest 6 mo ago). Single-location Steveston Village studio.",
+zh: "Google 顯示 4.6 星（20 個評價，最新 6 個月前）。Steveston 獨立單店。"
+}
+},
+winniesewing: {
+id: "winniesewing",
+defaultLang: "en",
+langTag: "EN (winniesewingstudio.com)",
+digitalContact: "winniesewingstudio@gmail.com",
+digitalLabel: { en: "Email Studio", zh: "電郵工作室" },
+digitalUrl: "mailto:winniesewingstudio@gmail.com",
+name: { en: "Winnie Sewing Studio", zh: "Winnie Sewing Studio" },
+category: { en: "Sewing Classes & Camps · Cambie Rd", zh: "縫紉課程與工作坊 · Cambie Rd" },
+heroHeadline: {
+en: "Kids, adult & birthday sewing classes in Richmond.",
+zh: "列治文兒童、成人縫紉課程與生日派對。"
+},
+heroSub: {
+en: "Mobile refresh pitch (existing site: winniesewingstudio.com). 5.0 stars, 114 reviews (latest 2 yrs ago).",
+zh: "手機網頁重設計提案（已有網站：winniesewingstudio.com）。5.0 星（114 個評價，最新 2 年前）。"
+},
+ratingText: { en: "5.0 / 5 (114 Google reviews)", zh: "5.0 / 5（114 個 Google 評價）" },
+phone: "(604) 312-5858",
+telHref: "tel:+16043125858",
+address: "8580 Cambie Rd Unit 105, Richmond, BC V6X 4J8",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x54867568971a39c5:0x20f27c3896f43ce5?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+hours: [
+{ day: { en: "Mon – Fri", zh: "星期一至五" }, time: { en: "9:00 AM – 5:00 PM", zh: "9:00 AM – 5:00 PM" } },
+{ day: { en: "Sat – Sun", zh: "星期六、日" }, time: { en: "Closed", zh: "休息" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><path d="M28 60h40v8H28zM54 32v28M34 40h20" stroke="#FAF7F2" stroke-width="5" stroke-linecap="round"/></svg>`,
+visualCaption: { en: "Mockup · Sewing Studio", zh: "模擬圖 · 縫紉教室" },
+servicesNote: {
+en: "Programs from public site & reviews — confirm tuition [Sample — confirm with owner].",
+zh: "源自網站及評價——學費 [範例 — 待店主確認]。"
+},
+services: [
+{ title: { en: "Kids & Pro-D Day Camps", zh: "兒童及假期縫紉營" }, desc: { en: "Beginner-friendly projects noted in reviews. Fees to confirm.", zh: "評價讚賞教學耐心。收費待確認。" }, verified: false },
+{ title: { en: "Adult 5-Class Packs & Parties", zh: "成人五堂課程及生日派對" }, desc: { en: "Bags, aprons & birthday workshops noted in reviews. Prices to confirm.", zh: "評價提及手袋、圍裙及派對。價錢待確認。" }, verified: false },
+{ title: { en: "Verified Email & Hours", zh: "已核實電郵與時間" }, desc: { en: "winniesewingstudio@gmail.com · Mon–Fri 9 AM–5 PM.", zh: "winniesewingstudio@gmail.com · 週一至五 9–5。" }, verified: true }
+],
+trustSummary: {
+en: "5.0 stars across 114 Google reviews (latest visible 2 years ago — stale-review QR card opportunity).",
+zh: "Google 顯示 5.0 星（114 個評價，最新可見於 2 年前）。"
+}
+},
+villagebikes: {
+id: "villagebikes",
+defaultLang: "en",
+langTag: "EN (villagebikes.ca)",
+digitalContact: "info@villagebikes.ca",
+digitalLabel: { en: "Email Shop", zh: "電郵單車店" },
+digitalUrl: "mailto:info@villagebikes.ca",
+name: { en: "Village Bikes", zh: "Village Bikes" },
+category: { en: "Bike Shop & Rentals · Steveston (Est. 2007)", zh: "單車店與租賃 · Steveston（2007年創立）" },
+heroHeadline: {
+en: "Family-owned bike repairs, sales & rentals since 2007.",
+zh: "2007年起紮根 Steveston 嘅家庭式單車店。"
+},
+heroSub: {
+en: "Mobile refresh pitch (existing site: villagebikes.ca — note duplicate domain village-bikes.ca).",
+zh: "手機網頁重設計提案（已有網站：villagebikes.ca；注意另有網域 village-bikes.ca）。"
+},
+ratingText: { en: "4.6 / 5 (235 Google reviews)", zh: "4.6 / 5（235 個 Google 評價）" },
+phone: "(604) 274-3865",
+telHref: "tel:+16042743865",
+address: "3891 Moncton St, Richmond, BC V7E 3A7",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x5485e1d85b5329f5:0xde59fed651eda546?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+hours: [
+{ day: { en: "Monday", zh: "星期一" }, time: { en: "Closed", zh: "休息" } },
+{ day: { en: "Tue – Sat", zh: "星期二至六" }, time: { en: "10:00 AM – 6:00 PM", zh: "10:00 AM – 6:00 PM" } },
+{ day: { en: "Sunday", zh: "星期日" }, time: { en: "11:00 AM – 5:00 PM", zh: "11:00 AM – 5:00 PM" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><circle cx="32" cy="58" r="10" stroke="#FAF7F2" stroke-width="4"/><circle cx="64" cy="58" r="10" stroke="#FAF7F2" stroke-width="4"/><path d="M32 58l14-18h10l8 18M46 40l-4-8h8" stroke="#FAF7F2" stroke-width="4" stroke-linecap="round"/></svg>`,
+visualCaption: { en: "Mockup · Bike Shop", zh: "模擬圖 · 單車維修店" },
+servicesNote: {
+en: "Services from villagebikes.ca & Visit Richmond — confirm rates [Sample — confirm with owner].",
+zh: "源自網站及旅遊局資料——收費 [範例 — 待店主確認]。"
+},
+services: [
+{ title: { en: "Drop-Off Tune-Ups & Repairs", zh: "單車維修與保養預約" }, desc: { en: "Service appointments listed online. Labour rates to confirm.", zh: "網站提供維修預約。收費待確認。" }, verified: false },
+{ title: { en: "Bikes, E-Bikes & Village Rentals", zh: "單車、電動單車與租賃" }, desc: { en: "Giant, Liv, Brodie & rentals noted publicly. Rates to confirm.", zh: "公開資料提及多款品牌與租車。收費待確認。" }, verified: false },
+{ title: { en: "Verified Email & Domain Note", zh: "已核實電郵與網域提醒" }, desc: { en: "info@villagebikes.ca · Check villagebikes.ca vs village-bikes.ca.", zh: "info@villagebikes.ca · 建議統一兩個網域。" }, verified: true }
+],
+trustSummary: {
+en: "4.6 stars across 235 Google reviews (latest 3 mo ago). Family-owned Steveston shop since 2007.",
+zh: "Google 顯示 4.6 星（235 個評價，最新 3 個月前）。2007 年起家庭經營。"
+}
+},
+stevestontattoo: {
+id: "stevestontattoo",
+defaultLang: "en",
+langTag: "EN (stevestontattooco.com)",
+digitalContact: "stevestontattoo@gmail.com",
+digitalLabel: { en: "Email Shop", zh: "電郵紋身店" },
+digitalUrl: "mailto:stevestontattoo@gmail.com",
+name: { en: "Steveston Tattoo Company", zh: "Steveston Tattoo Company" },
+category: { en: "Custom Tattoo Studio · Steveston (Est. 2011)", zh: "客製紋身工作室 · Steveston（2011年創立）" },
+heroHeadline: {
+en: "Custom tattoos in historic Steveston Village since 2011.",
+zh: "2011年起紮根 Steveston 嘅專業紋身店。"
+},
+heroSub: {
+en: "Mobile refresh pitch (existing site: stevestontattooco.com — site still shows 152 reviews vs live 187).",
+zh: "手機網頁重設計提案（已有網站：stevestontattooco.com——網站仍顯示 152 評價，實際為 187）。"
+},
+ratingText: { en: "4.9 / 5 (187 Google reviews)", zh: "4.9 / 5（187 個 Google 評價）" },
+phone: "(604) 284-5030",
+telHref: "tel:+16042845030",
+address: "3800 Chatham St Unit 110, Richmond, BC V7E 3L9",
+mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x5485e1d868b79e6b:0xc21e8e05913d893d?entry=gemini&utm_source=gemini&utm_campaign=gem-default",
+hours: [
+{ day: { en: "Sun – Mon", zh: "星期日、一" }, time: { en: "Closed", zh: "休息" } },
+{ day: { en: "Tue – Sat", zh: "星期二至六" }, time: { en: "12:00 PM – 6:00 PM", zh: "12:00 PM – 6:00 PM" } }
+],
+icon: `<svg width="86" height="86" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" fill="rgba(255,255,255,0.12)"/><path d="M48 24l14 24-14 24-14-24 14-24Z" fill="#FAF7F2"/><circle cx="48" cy="48" r="6" fill="#B54132"/></svg>`,
+visualCaption: { en: "Mockup · Tattoo Studio", zh: "模擬圖 · 紋身工作室" },
+servicesNote: {
+en: "Artists & specialties from stevestontattooco.com — confirm booking deposits [Sample — confirm with owner].",
+zh: "源自網站介紹——預約收費 [範例 — 待店主確認]。"
+},
+services: [
+{ title: { en: "Custom Bold, Realism & Neo-Trad", zh: "客製經典、寫實與新傳統紋身" }, desc: { en: "Consultations & custom designs by Ryan Halter & crew. Rates to confirm.", zh: "由 Ryan Halter 團隊主理。價錢待確認。" }, verified: false },
+{ title: { en: "Review Count Sync Note", zh: "評價數量更新提示" }, desc: { en: "Website lists 152 Google reviews vs live 187 (+35 newer reviews).", zh: "網站顯示 152 個評價，實際 Google 已達 187 個。" }, verified: true },
+{ title: { en: "Verified Email & Hours", zh: "已核實電郵與時間" }, desc: { en: "stevestontattoo@gmail.com · Tue–Sat 12–6 PM.", zh: "stevestontattoo@gmail.com · 週二至六 12–6 PM。" }, verified: true }
+],
+trustSummary: {
+en: "4.9 stars across 187 Google reviews (latest 5 mo ago). Owner Ryan Halter opened shop in 2011.",
+zh: "Google 顯示 4.9 星（187 個評價，最新 5 個月前）。2011 年開業至今。"
+}
+}
+};
+let state = { shopId: "focuspilates", lang: SHOPS["focuspilates"].defaultLang };
+const toastEl = document.getElementById("toast");
+let toastTimer = null;
+function showToast(msg) {
+toastEl.textContent = msg;
+toastEl.classList.add("show");
+if (toastTimer) clearTimeout(toastTimer);
+toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+}
+function render() {
+const shop = SHOPS[state.shopId];
+const t = UI[state.lang];
+const l = state.lang;
+document.body.setAttribute("data-shop", shop.id);
+document.documentElement.lang = l === "zh" ? "zh-Hant" : "en";
+document.getElementById("hubTitle").textContent = t.hubTitle;
+document.getElementById("previewRibbon").textContent = t.ribbon;
+document.getElementById("langEn").classList.toggle("active", l === "en");
+document.getElementById("langZh").classList.toggle("active", l === "zh");
+document.querySelectorAll(".shop-tab").forEach((b) => {
+b.classList.toggle("active", b.getAttribute("data-shop-tab") === shop.id);
+});
+const hoursHtml = shop.hours
+.map((h) => `<div class="info-row"><span class="info-label">${h.day[l]}</span><span class="info-val">${h.time[l]}</span></div>`)
+.join("");
+const servicesHtml = shop.services
+.map((s) => `
+<article class="card">
+<div class="service-row">
+<div class="service-name">${s.title[l]}</div>
+<span class="${s.verified ? "verified-pill" : "sample-pill"}">${s.verified ? t.verifiedBadge : t.sampleBadge}</span>
+</div>
+<p class="service-desc">${s.desc[l]}</p>
+</article>`)
+.join("");
+const callHeroBtn = shop.phone
+? `<a class="btn btn-light" href="${shop.telHref}">${t.callBtn} ${shop.phone}</a>`
+: `<button type="button" class="btn btn-light" id="copyDigitalHeroBtn">${t.copyContactBtn}</button>`;
+document.getElementById("shopRoot").innerHTML = `
+<section class="hero-card">
+<div class="hero-content">
+<div class="badge">${shop.category[l]}</div>
+<h1>${shop.name[l]}</h1>
+<p class="hero-sub">${shop.heroHeadline[l]} ${shop.heroSub[l]}</p>
+<div class="rating-strip">
+<span class="stars">★</span>
+<span>${shop.ratingText[l]}</span>
+<span style="opacity:0.75;font-weight:400;">· ${t.reviewsChecked}</span>
+</div>
+<div class="cta-row">
+<a class="btn btn-primary" href="${shop.digitalUrl}" target="_blank" rel="noopener noreferrer">${shop.digitalLabel[l]}</a>
+${callHeroBtn}
+<a class="btn btn-light" href="${shop.mapUrl}" target="_blank" rel="noopener noreferrer">${t.directionsBtn}</a>
+</div>
+</div>
+<div class="hero-visual">
+${shop.icon}
+<span>${shop.visualCaption[l]}</span>
+</div>
+</section>
+<section class="section">
+<div class="section-head">
+<span class="eyebrow">${t.servicesEyebrow}</span>
+<h2>${shop.name[l]}</h2>
+<p class="section-sub">${shop.servicesNote[l]}</p>
+</div>
+<div class="cards-grid">${servicesHtml}</div>
+</section>
+<section class="section">
+<div class="section-head">
+<span class="eyebrow">${t.visitEyebrow}</span>
+<h2>${t.locationHeading}</h2>
+</div>
+<div class="info-grid">
+<div class="card">
+<div class="service-row">
+<div class="service-name">${t.hoursHeading}</div>
+<span class="verified-pill">${t.verifiedBadge}</span>
+</div>
+${hoursHtml}
+</div>
+<div class="card">
+<div class="service-row">
+<div class="service-name">${t.locationHeading}</div>
+<span class="verified-pill">${t.verifiedBadge}</span>
+</div>
+<div class="addr-box">
+<strong>${shop.name[l]}</strong>
+<div>${shop.address}</div>
+<div style="font-size:12px;font-weight:700;margin-top:6px;">${t.digitalContactLabel} ${shop.digitalContact}</div>
+<div style="font-size:11px;color:var(--ink-muted);margin-top:3px;">${t.langNoteLabel} ${shop.langTag}</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;flex-direction:column;">
+<button type="button" class="btn btn-outline" style="width:100%;" id="copyContactBtn">${t.copyContactBtn}: ${shop.digitalContact}</button>
+<a class="btn btn-accent" style="width:100%;" href="${shop.mapUrl}" target="_blank" rel="noopener noreferrer">${t.directionsBtn}</a>
+</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="section-head">
+<span class="eyebrow">${t.trustEyebrow}</span>
+<h2>Google Reviews &amp; Counter QR</h2>
+</div>
+<div class="trust-grid">
+<div class="card">
+<div class="service-row">
+<div class="service-name"><span class="stars" style="color:#c98a22;">★</span> ${shop.ratingText[l]}</div>
+<span class="verified-pill">${t.reviewsChecked}</span>
+</div>
+<p class="service-desc" style="color:var(--ink);font-size:14px;">${shop.trustSummary[l]}</p>
+</div>
+<aside class="qr-box">
+<div class="qr-graphic" aria-hidden="true">
+<svg width="60" height="60" viewBox="0 0 64 64">
+<rect width="64" height="64" fill="#fff"/>
+<rect x="4" y="4" width="18" height="18" fill="#1b1917"/><rect x="7" y="7" width="12" height="12" fill="#fff"/><rect x="10" y="10" width="6" height="6" fill="#1b1917"/>
+<rect x="42" y="4" width="18" height="18" fill="#1b1917"/><rect x="45" y="7" width="12" height="12" fill="#fff"/><rect x="48" y="10" width="6" height="6" fill="#1b1917"/>
+<rect x="4" y="42" width="18" height="18" fill="#1b1917"/><rect x="7" y="45" width="12" height="12" fill="#fff"/><rect x="10" y="48" width="6" height="6" fill="#1b1917"/>
+<rect x="26" y="26" width="12" height="12" fill="#2c4a3e"/><rect x="29" y="29" width="6" height="6" fill="#fff"/>
+<rect x="44" y="28" width="6" height="5" fill="#1b1917"/><rect x="54" y="28" width="6" height="8" fill="#1b1917"/>
+<rect x="28" y="44" width="6" height="6" fill="#1b1917"/><rect x="44" y="48" width="12" height="8" fill="#1b1917"/>
+</svg>
+<span>SAMPLE QR</span>
+</div>
+<div class="qr-copy">
+<h3>${t.qrTitle}</h3>
+<p>${t.qrDesc}</p>
+</div>
+</aside>
+</div>
+</section>
+<footer class="shop-footer">
+<p>${t.footerNote}</p>
+<span class="proofpack-chip">${t.footerTag}</span>
+</footer>
+`;
+function copyContact() {
+const val = shop.digitalContact;
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(val).catch(() => {});
+} else {
+const ta = document.createElement("textarea");
+ta.value = val;
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy"); } catch (e) {}
+document.body.removeChild(ta);
+}
+showToast(t.copiedToast + " " + val);
+}
+const copyBtn = document.getElementById("copyContactBtn");
+if (copyBtn) copyBtn.addEventListener("click", copyContact);
+const copyHeroBtn = document.getElementById("copyDigitalHeroBtn");
+if (copyHeroBtn) copyHeroBtn.addEventListener("click", copyContact);
+}
+document.querySelectorAll(".shop-tab").forEach((btn) => {
+btn.addEventListener("click", () => {
+state.shopId = btn.getAttribute("data-shop-tab");
+state.lang = SHOPS[state.shopId].defaultLang;
+render();
+window.scrollTo({ top: 0, behavior: "smooth" });
+});
+});
+document.getElementById("langEn").addEventListener("click", () => { state.lang = "en"; render(); });
+document.getElementById("langZh").addEventListener("click", () => { state.lang = "zh"; render(); });
+render();
+})();
+</script>
+</body>
+</html>
