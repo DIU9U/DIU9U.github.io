@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Red Garden Cafe — Richmond, BC</title>
+<style>
+  :root {
+    --bg: #f6f4f0;
+    --surface: #ffffff;
+    --ink: #1e1b18;
+    --muted: #5f5851;
+    --border: #e3dcd2;
+    --accent: #7b2d26;
+    --accent-dark: #521c17;
+    --accent-soft: #f7ecea;
+    --highlight: #c07d2b;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  .ribbon {
+    background: #1b1917;
+    color: #f4efe8;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    padding: 8px 12px;
+    letter-spacing: 0.02em;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 14px 14px 28px; }
+  .hero {
+    background: linear-gradient(150deg, var(--accent) 0%, var(--accent-dark) 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 22px 18px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .shop-name { font-size: 13px; font-weight: 700; opacity: 0.9; margin-bottom: 4px; }
+  h1 { font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .sub { font-size: 14px; color: rgba(255, 255, 255, 0.92); margin-bottom: 14px; }
+  .rating {
+    display: inline-block;
+    background: rgba(0, 0, 0, 0.22);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .star { color: #f6c453; }
+  .ctas { display: grid; gap: 8px; }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 10px 14px;
+  }
+  .btn-main { background: var(--highlight); color: #fff; }
+  .btn-sec { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
+  section { margin-top: 20px; }
+  h2 { font-size: 16px; margin-bottom: 10px; color: var(--accent-dark); }
+  .cards { display: grid; gap: 10px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .card h3 { font-size: 14.5px; margin-bottom: 4px; color: var(--ink); }
+  .card p { font-size: 13px; color: var(--muted); }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    padding: 7px 0;
+    border-bottom: 1px solid #efeae2;
+  }
+  .row:last-child { border-bottom: none; padding-bottom: 0; }
+  .row span { color: var(--muted); }
+  .row strong { text-align: right; font-size: 12.5px; }
+  .addr {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: var(--accent-dark);
+    font-weight: 600;
+  }
+  footer {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: grid;
+    gap: 6px;
+  }
+  .offer { font-weight: 700; color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="ribbon">MOCKUP — not affiliated / 模拟图，非官方</div>
+  <main class="wrap">
+    <section class="hero" style="margin-top:0;">
+      <div class="hero-top">
+        <span class="badge">Family-Run Café · Viking Way</span>
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M10 19h22v12a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9V19Z" fill="#fff"/><path d="M32 22h4a4 4 0 0 1 0 8h-4" stroke="#fff" stroke-width="3"/><path d="M16 10c0 3 2 3 2 6M23 9c0 3 2 3 2 6" stroke="#f7d5a8" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="shop-name">Red Garden Cafe</div>
+      <h1>Homemade Breakfast &amp; Warm Hospitality on Viking Way</h1>
+      <p class="sub">Family-run weekday café serving fresh Eggs Benedict, hearty lunches, and Persian tea in Richmond.</p>
+      <div class="rating"><span class="star">★</span> 4.8 / 5 · 390 Google reviews</div>
+      <div class="ctas">
+        <a class="btn btn-main" href="mailto:redgardencaf@gmail.com">Email Cafe</a>
+        <a class="btn btn-sec" href="tel:+16042319303">Call (604) 231-9303</a>
+        <a class="btn btn-sec" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x548675ed6d584d0f:0x2fa0757f0fdd01b5?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank" rel="noopener noreferrer">Directions</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Highlights</h2>
+      <div class="cards">
+      <article class="card"><h3>Breakfast &amp; Eggs Benedict</h3><p>Homemade hollandaise sauce on Red Garden Hash and veggie Eggs Benedict.</p></article>
+      <article class="card"><h3>Weekday Lunch Specials</h3><p>Comforting plates including chicken penne pasta and creamy soups.</p></article>
+      <article class="card"><h3>Family-Run Atmosphere</h3><p>Cozy Viking Way spot praised for easy parking and complimentary Persian tea.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Hours &amp; Location</h2>
+      <div class="card">
+        <div class="addr">3260 Viking Wy #2, Richmond, BC V6V 1N6</div>
+      <div class="row"><span>Mon – Fri</span><strong>7:30 AM – 3:30 PM (Maps) · confirm Fri 4:00 PM</strong></div>
+      <div class="row"><span>Sat – Sun</span><strong>Closed</strong></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="offer">CA$99 · 1 page + 1 edit round · Pay after approval before go-live.</div>
+      <div>MOCKUP — not affiliated / 模拟图，非官方</div>
+      <div>Verified public listing details only. Confirm current menu, prices, and Friday closing time with owner.</div>
+    </footer>
+  </main>
+</body>
+</html>

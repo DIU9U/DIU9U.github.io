@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Salon Diva & Company — Richmond, BC</title>
+<style>
+  :root {
+    --bg: #f6f4f0;
+    --surface: #ffffff;
+    --ink: #1e1b18;
+    --muted: #5f5851;
+    --border: #e3dcd2;
+    --accent: #3e544b;
+    --accent-dark: #273630;
+    --accent-soft: #ebf0ee;
+    --highlight: #b0764a;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  .ribbon {
+    background: #1b1917;
+    color: #f4efe8;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    padding: 8px 12px;
+    letter-spacing: 0.02em;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 14px 14px 28px; }
+  .hero {
+    background: linear-gradient(150deg, var(--accent) 0%, var(--accent-dark) 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 22px 18px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .shop-name { font-size: 13px; font-weight: 700; opacity: 0.9; margin-bottom: 4px; }
+  h1 { font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .sub { font-size: 14px; color: rgba(255, 255, 255, 0.92); margin-bottom: 14px; }
+  .rating {
+    display: inline-block;
+    background: rgba(0, 0, 0, 0.22);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .star { color: #f6c453; }
+  .ctas { display: grid; gap: 8px; }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 10px 14px;
+  }
+  .btn-main { background: var(--highlight); color: #fff; }
+  .btn-sec { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
+  section { margin-top: 20px; }
+  h2 { font-size: 16px; margin-bottom: 10px; color: var(--accent-dark); }
+  .cards { display: grid; gap: 10px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .card h3 { font-size: 14.5px; margin-bottom: 4px; color: var(--ink); }
+  .card p { font-size: 13px; color: var(--muted); }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    padding: 7px 0;
+    border-bottom: 1px solid #efeae2;
+  }
+  .row:last-child { border-bottom: none; padding-bottom: 0; }
+  .row span { color: var(--muted); }
+  .row strong { text-align: right; font-size: 12.5px; }
+  .addr {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: var(--accent-dark);
+    font-weight: 600;
+  }
+  footer {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: grid;
+    gap: 6px;
+  }
+  .offer { font-weight: 700; color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="ribbon">MOCKUP — not affiliated / 模拟图，非官方</div>
+  <main class="wrap">
+    <section class="hero" style="margin-top:0;">
+      <div class="hero-top">
+        <span class="badge">Waterfront Hair Salon · Steveston</span>
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none"><circle cx="16" cy="34" r="5" stroke="#fff" stroke-width="3"/><circle cx="32" cy="34" r="5" stroke="#fff" stroke-width="3"/><path d="M19 30 31 10M29 30 17 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="shop-name">Salon Diva &amp; Company</div>
+      <h1>Calm, Welcoming Waterfront Hair Care in Steveston</h1>
+      <p class="sub">Thoughtful cuts, colour, and styling in a bright, Green Circle-certified salon on London Road.</p>
+      <div class="rating"><span class="star">★</span> 4.7 / 5 · 89 Google reviews</div>
+      <div class="ctas">
+        <a class="btn btn-main" href="mailto:salondivaco@gmail.com">Email Salon</a>
+        <a class="btn btn-sec" href="tel:+16042782140">Call (604) 278-2140</a>
+        <a class="btn btn-sec" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x5485dfe4b0442dd7:0xb4d4a8d9aab62202?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank" rel="noopener noreferrer">Directions</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Highlights</h2>
+      <div class="cards">
+      <article class="card"><h3>Cuts, Colour &amp; Styling</h3><p>Tailored haircuts and colour services designed for everyday wearability.</p></article>
+      <article class="card"><h3>Green Circle Certified</h3><p>Eco-conscious salon practices inside a calm, bright waterfront space.</p></article>
+      <article class="card"><h3>Easy Steveston Visit</h3><p>Free parking on London Road with a warm, welcoming team of stylists.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Hours &amp; Location</h2>
+      <div class="card">
+        <div class="addr">6111 London Rd Unit 110, Richmond, BC V7E 3S3</div>
+      <div class="row"><span>Tue, Fri – Sat</span><strong>9:30 AM – 5:00 PM (Maps) · confirm 9:00 AM</strong></div>
+      <div class="row"><span>Wednesday</span><strong>10:00 AM – 6:00 PM (Maps) · confirm 9–7</strong></div>
+      <div class="row"><span>Thursday</span><strong>10:00 AM – 5:30 PM (Maps) · confirm 10–6</strong></div>
+      <div class="row"><span>Mon, Sun</span><strong>Closed</strong></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="offer">CA$99 · 1 page + 1 edit round · Pay after approval before go-live.</div>
+      <div>MOCKUP — not affiliated / 模拟图，非官方</div>
+      <div>Verified public listing details only. Confirm service menu, pricing, and exact Tue–Sat hours with salon.</div>
+    </footer>
+  </main>
+</body>
+</html>

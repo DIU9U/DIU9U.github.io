@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kentworth Jewellery — Richmond, BC</title>
+<style>
+  :root {
+    --bg: #f6f4f0;
+    --surface: #ffffff;
+    --ink: #1e1b18;
+    --muted: #5f5851;
+    --border: #e3dcd2;
+    --accent: #1e3a4c;
+    --accent-dark: #122430;
+    --accent-soft: #ebf1f5;
+    --highlight: #b38a45;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  .ribbon {
+    background: #1b1917;
+    color: #f4efe8;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    padding: 8px 12px;
+    letter-spacing: 0.02em;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 14px 14px 28px; }
+  .hero {
+    background: linear-gradient(150deg, var(--accent) 0%, var(--accent-dark) 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 22px 18px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .shop-name { font-size: 13px; font-weight: 700; opacity: 0.9; margin-bottom: 4px; }
+  h1 { font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .sub { font-size: 14px; color: rgba(255, 255, 255, 0.92); margin-bottom: 14px; }
+  .rating {
+    display: inline-block;
+    background: rgba(0, 0, 0, 0.22);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .star { color: #f6c453; }
+  .ctas { display: grid; gap: 8px; }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 10px 14px;
+  }
+  .btn-main { background: var(--highlight); color: #fff; }
+  .btn-sec { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
+  section { margin-top: 20px; }
+  h2 { font-size: 16px; margin-bottom: 10px; color: var(--accent-dark); }
+  .cards { display: grid; gap: 10px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .card h3 { font-size: 14.5px; margin-bottom: 4px; color: var(--ink); }
+  .card p { font-size: 13px; color: var(--muted); }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    padding: 7px 0;
+    border-bottom: 1px solid #efeae2;
+  }
+  .row:last-child { border-bottom: none; padding-bottom: 0; }
+  .row span { color: var(--muted); }
+  .row strong { text-align: right; font-size: 12.5px; }
+  .addr {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: var(--accent-dark);
+    font-weight: 600;
+  }
+  footer {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: grid;
+    gap: 6px;
+  }
+  .offer { font-weight: 700; color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="ribbon">MOCKUP — not affiliated / 模拟图，非官方</div>
+  <main class="wrap">
+    <section class="hero" style="margin-top:0;">
+      <div class="hero-top">
+        <span class="badge">Custom Fine Jewellery · City Centre</span>
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none"><polygon points="24,6 38,16 32,26 16,26 10,16" fill="#fff"/><circle cx="24" cy="31" r="10" stroke="#e3c07b" stroke-width="3.5"/></svg>
+      </div>
+      <div class="shop-name">Kentworth Jewellery</div>
+      <h1>Custom Engagement Rings &amp; Fine Jewellery in Richmond</h1>
+      <p class="sub">Personal one-on-one design from initial concept to finished heirloom piece on Westminster Hwy.</p>
+      <div class="rating"><span class="star">★</span> 5.0 / 5 · 113 Google reviews</div>
+      <div class="ctas">
+        <a class="btn btn-main" href="mailto:kentworthjewellery@gmail.com">Email Jeweller</a>
+        <a class="btn btn-sec" href="tel:+16042733989">Call (604) 273-3989</a>
+        <a class="btn btn-sec" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x548675349022f37d:0x8ffffb7f88778b1b?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank" rel="noopener noreferrer">Directions</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Highlights</h2>
+      <div class="cards">
+      <article class="card"><h3>Step-by-Step Custom Design</h3><p>Guided process from 3D rendering to wax model to final crafted ring.</p></article>
+      <article class="card"><h3>Anniversary &amp; Band Upgrades</h3><p>Hand-engraved bands, custom stones, and wedding-band refreshes.</p></article>
+      <article class="card"><h3>5.0-Star Personal Service</h3><p>Patient, attentive guidance across 113 Google reviews (Tue–Sun).</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Hours &amp; Location</h2>
+      <div class="card">
+        <div class="addr">8171 Westminster Hwy, Richmond, BC V6X 1A7</div>
+      <div class="row"><span>Monday</span><strong>Closed</strong></div>
+      <div class="row"><span>Tue – Sun</span><strong>11:30 AM – 5:30 PM</strong></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="offer">CA$99 · 1 page + 1 edit round · Pay after approval before go-live.</div>
+      <div>MOCKUP — not affiliated / 模拟图，非官方</div>
+      <div>Verified public listing details only. Confirm custom quotes, stones, and appointment availability with owner.</div>
+    </footer>
+  </main>
+</body>
+</html>
