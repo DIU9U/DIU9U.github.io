@@ -1,6 +1,6 @@
 {
- "checked_at": "2027-01-01T15:54:08-07:00",
- "note": "Snow rechecked Jan 1, 2027 15:54 MST. Official sites. Crowd unknown, no cam head-count this run.",
+ "checked_at": "2027-01-01T15:58:26-07:00",
+ "note": "Snow rechecked Jan 1, 2027 15:58 MST. Official sites. Crowd unknown, no cam head-count this run.",
  "mountains": [
   {
    "name": "Cypress",
@@ -29,15 +29,15 @@
    "road_zh": "DriveBC 07:15 MST：无封路，无事故报告",
    "price_en": "Advance online save 27%+",
    "price_zh": "提前网上买省27%+",
-   "snow_en": "— Jan 1 numbers not shown on official page text at 15:54 MST, check official report",
-   "snow_zh": "— 1月1日数字未在官网页面文字显示（15:54 MST），请查官网报告",
-   "checked_at": "2027-01-01T15:54:08-07:00",
-   "source_en": "Official page rechecked Jan 1 15:54 MST, JS/text showed no snow numbers; Dec 31 numbers not carried as Jan 1",
-   "source_zh": "官网1月1日15:54 MST复查，页面文字无雪况数字；12月31日数字不作1月1日用",
+   "snow_en": "— Jan 1 numbers not shown on official page text at 15:58 MST, check official report",
+   "snow_zh": "— 1月1日数字未在官网页面文字显示（15:58 MST），请查官网报告",
+   "checked_at": "2027-01-01T15:58:26-07:00",
+   "source_en": "Official page rechecked Jan 1 15:58 MST, JS/text showed no snow numbers; Dec 31 numbers not carried as Jan 1",
+   "source_zh": "官网1月1日15:58 MST复查，页面文字无雪况数字；12月31日数字不作1月1日用",
    "accident_en": "none listed on DriveBC 07:15 MST",
    "accident_zh": "DriveBC 07:15 MST无事故报告",
-   "crowd_en": "unknown (15:54 MST, no cam head-count)",
-   "crowd_zh": "未知（15:54 MST，未做摄像头人数估算）"
+   "crowd_en": "unknown (15:58 MST, no cam head-count)",
+   "crowd_zh": "未知（15:58 MST，未做摄像头人数估算）"
   },
   {
    "name": "Grouse",
@@ -66,15 +66,15 @@
    "road_zh": "DriveBC 07:15 MST：无封路，无事故报告",
    "price_en": "Night pass / Discovery bundle $219",
    "price_zh": "夜场票 / 新手套餐 $219",
-   "snow_en": "— Jan 1 numbers not shown on official page text at 15:54 MST, check official report",
-   "snow_zh": "— 1月1日数字未在官网页面文字显示（15:54 MST），请查官网报告",
-   "checked_at": "2027-01-01T15:54:08-07:00",
-   "source_en": "Official page rechecked Jan 1 15:54 MST, JS/text showed no snow numbers; Dec 31 numbers not carried as Jan 1",
-   "source_zh": "官网1月1日15:54 MST复查，页面文字无雪况数字；12月31日数字不作1月1日用",
+   "snow_en": "— Jan 1 numbers not shown on official page text at 15:58 MST, check official report",
+   "snow_zh": "— 1月1日数字未在官网页面文字显示（15:58 MST），请查官网报告",
+   "checked_at": "2027-01-01T15:58:26-07:00",
+   "source_en": "Official page rechecked Jan 1 15:58 MST, JS/text showed no snow numbers; Dec 31 numbers not carried as Jan 1",
+   "source_zh": "官网1月1日15:58 MST复查，页面文字无雪况数字；12月31日数字不作1月1日用",
    "accident_en": "none listed on DriveBC 07:15 MST",
    "accident_zh": "DriveBC 07:15 MST无事故报告",
-   "crowd_en": "unknown (15:54 MST, no cam head-count)",
-   "crowd_zh": "未知（15:54 MST，未做摄像头人数估算）"
+   "crowd_en": "unknown (15:58 MST, no cam head-count)",
+   "crowd_zh": "未知（15:58 MST，未做摄像头人数估算）"
   },
   {
    "name": "Mt Seymour",
@@ -105,13 +105,13 @@
    "price_zh": "周一夜场课程 $49起",
    "snow_en": "New snow 6cm, base 128cm, -2°C mix sun/cloud",
    "snow_zh": "新雪 6cm，雪底 128cm，-2°C 晴云混合",
-   "checked_at": "2027-01-01T15:54:08-07:00",
-   "source_en": "Official site updated Jan 1 3:08pm, rechecked 15:54 MST",
-   "source_zh": "官网1月1日3:08pm更新，15:54 MST复查",
+   "checked_at": "2027-01-01T15:58:26-07:00",
+   "source_en": "Official site updated Jan 1 3:08pm, rechecked 15:58 MST",
+   "source_zh": "官网1月1日3:08pm更新，15:58 MST复查",
    "accident_en": "none listed on DriveBC 07:15 MST",
    "accident_zh": "DriveBC 07:15 MST无事故报告",
-   "crowd_en": "unknown (15:54 MST, no cam head-count)",
-   "crowd_zh": "未知（15:54 MST，未做摄像头人数估算）"
+   "crowd_en": "unknown (15:58 MST, no cam head-count)",
+   "crowd_zh": "未知（15:58 MST，未做摄像头人数估算）"
   },
   {
    "name": "Whistler",
@@ -140,15 +140,15 @@
    "road_zh": "出发前查 DriveBC 99号公路；12月31日 Brandywine 状态不作1月1日用",
    "price_en": "Advance / lodging bundles, check blackouts",
    "price_zh": "提前买 / 住宿套餐，注意不适用日期",
-   "snow_en": "— Jan 1 numbers not shown on official page text at 15:54 MST, check official report",
-   "snow_zh": "— 1月1日数字未在官网页面文字显示（15:54 MST），请查官网报告",
-   "checked_at": "2027-01-01T15:54:08-07:00",
-   "source_en": "Official page rechecked Jan 1 15:54 MST, JS/text showed no snow numbers; Dec 31 numbers not carried as Jan 1",
-   "source_zh": "官网1月1日15:54 MST复查，页面文字无雪况数字；12月31日数字不作1月1日用",
+   "snow_en": "— Jan 1 numbers not shown on official page text at 15:58 MST, check official report",
+   "snow_zh": "— 1月1日数字未在官网页面文字显示（15:58 MST），请查官网报告",
+   "checked_at": "2027-01-01T15:58:26-07:00",
+   "source_en": "Official page rechecked Jan 1 15:58 MST, JS/text showed no snow numbers; Dec 31 numbers not carried as Jan 1",
+   "source_zh": "官网1月1日15:58 MST复查，页面文字无雪况数字；12月31日数字不作1月1日用",
    "accident_en": "— not verified Jan 1",
    "accident_zh": "— 1月1日未核实",
-   "crowd_en": "unknown (15:54 MST, no cam head-count)",
-   "crowd_zh": "未知（15:54 MST，未做摄像头人数估算）"
+   "crowd_en": "unknown (15:58 MST, no cam head-count)",
+   "crowd_zh": "未知（15:58 MST，未做摄像头人数估算）"
   },
   {
    "name": "Big White",
@@ -179,13 +179,13 @@
    "price_zh": "提前买最高省20%，新手区 $29",
    "snow_en": "New snow 2cm, base 119cm, -5°C partly cloudy",
    "snow_zh": "新雪 2cm，雪底 119cm，-5°C 局部多云",
-   "checked_at": "2027-01-01T15:54:08-07:00",
-   "source_en": "Official webcams page Jan 1: 2cm/119cm, -5°C, 13 lifts/110 runs, rechecked 15:54 MST",
-   "source_zh": "官网1月1日：2cm/119cm，-5°C，13条缆车/110条雪道，15:54 MST复查",
+   "checked_at": "2027-01-01T15:58:26-07:00",
+   "source_en": "Official webcams page Jan 1: 2cm/119cm, -5°C, 13 lifts/110 runs, rechecked 15:58 MST",
+   "source_zh": "官网1月1日：2cm/119cm，-5°C，13条缆车/110条雪道，15:58 MST复查",
    "accident_en": "none listed on DriveBC 07:15 MST",
    "accident_zh": "DriveBC 07:15 MST无事故报告",
-   "crowd_en": "unknown (15:54 MST, no cam head-count)",
-   "crowd_zh": "未知（15:54 MST，未做摄像头人数估算）"
+   "crowd_en": "unknown (15:58 MST, no cam head-count)",
+   "crowd_zh": "未知（15:58 MST，未做摄像头人数估算）"
   },
   {
    "name": "Mt Washington",
@@ -216,13 +216,13 @@
    "price_zh": "网上买省$20，新手区平日$39，周五家庭$25/$5",
    "snow_en": "New snow 20cm, base 314cm mid, -2.1°C",
    "snow_zh": "新雪 20cm，雪底 314cm中山，-2.1°C",
-   "checked_at": "2027-01-01T15:54:08-07:00",
-   "source_en": "Official snow report updated Jan 1 11:52am, temp -2.1°C as of 3:30pm, rechecked 15:54 MST",
-   "source_zh": "官网雪报1月1日11:52am更新，3:30pm -2.1°C，15:54 MST复查",
+   "checked_at": "2027-01-01T15:58:26-07:00",
+   "source_en": "Official snow report updated Jan 1 11:52am, temp -2.1°C as of 3:30pm, rechecked 15:58 MST",
+   "source_zh": "官网雪报1月1日11:52am更新，3:30pm -2.1°C，15:58 MST复查",
    "accident_en": "none listed on DriveBC 07:15 MST",
    "accident_zh": "DriveBC 07:15 MST无事故报告",
-   "crowd_en": "unknown (15:54 MST, no cam head-count)",
-   "crowd_zh": "未知（15:54 MST，未做摄像头人数估算）"
+   "crowd_en": "unknown (15:58 MST, no cam head-count)",
+   "crowd_zh": "未知（15:58 MST，未做摄像头人数估算）"
   }
  ],
  "stake_trend": "Cypress — · Grouse — · Mt Seymour 6/128cm -2°C · Whistler — · Big White 2/119cm -5°C · Mt Washington 20/314cm -2.1°C",
@@ -249,10 +249,10 @@
  ],
  "stake_trend_en": "Cypress — · Grouse — · Mt Seymour 6/128cm -2°C · Whistler — · Big White 2/119cm -5°C · Mt Washington 20/314cm -2.1°C",
  "stake_trend_zh": "赛普拉斯 — · 松鸡山 — · 西摩山 6/128cm -2°C · 惠斯勒 — · 大白山 2/119cm -5°C · 华盛顿山 20/314cm -2.1°C",
- "note_en": "Snow rechecked Jan 1, 2027 15:54 MST. Official sites. Crowd unknown, no cam head-count this run.",
- "note_zh": "2027年1月1日15:54 MST复查雪况。官网数据。人流未知，本轮未做摄像头人数估算。",
+ "note_en": "Snow rechecked Jan 1, 2027 15:58 MST. Official sites. Crowd unknown, no cam head-count this run.",
+ "note_zh": "2027年1月1日15:58 MST复查雪况。官网数据。人流未知，本轮未做摄像头人数估算。",
  "freshness": {
-  "checked_at": "2027-01-01T15:54:08-07:00",
+  "checked_at": "2027-01-01T15:58:26-07:00",
   "stale_after_hours": 2,
   "max_age_hours": 2
  },
